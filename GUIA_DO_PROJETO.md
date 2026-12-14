@@ -116,6 +116,13 @@ Segredos só no `.env`. CI: `ci.yml` (lint+test+frontend), `security.yml` (bandi
   sem depender de tool-calling do LLM). `tools/system_tool.py` = controle do
   SO (abrir apps de **whitelist**, volume via teclas de mídia, busca web);
   `ChatSession` roteia p/ tool antes do RAG. Falta: e-mail.
+- **Criar arquivos** (`tools/file_tool.py`, Issue #63): "crie um arquivo txt com
+  ... escrito nele" cria `.txt`/`.md` em `JADE_FILES_BASE_DIR` (padrão: Área de
+  Trabalho real, resolvida pelo registro no Windows). Só aceita **pedidos** —
+  perguntas ("como criar um arquivo txt?") vão para o chat; verbos casados por
+  palavra inteira. Nome saneado (`_safe_filename`: sem caminho, `..`, controle
+  nem nome reservado do Windows) e escrita atômica com `open(..., "x")` —
+  nunca sobrescreve. `JADE_FILES_TOOL_ENABLED=false` desliga a captura.
 - **Spotify:** `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` em `core/config.py`
   (settings); `core/spotify.py` = OAuth (com `state` anti-CSRF), sync da
   biblioteca (Curtidas + playlists) e reprodução via Spotify Connect;
