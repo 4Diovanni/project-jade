@@ -138,6 +138,21 @@ cache local da sua biblioteca (Curtidas + playlists).
 
 > 🔒 Pra desligar a tool, coloque `JADE_SPOTIFY_TOOL_ENABLED=false` no `.env`.
 
+### 📄 Criar arquivos (.txt e .md)
+
+| Você diz | O Jade faz |
+|---|---|
+| "crie um arquivo txt com \"comprar pão\" escrito nele" | cria `comprar_pão.txt` com o texto |
+| "faça um arquivo md chamado receita com a receita de bolo escrita nele" | cria `receita.md` |
+| "cria um arquivo de texto dizendo bom dia" | cria um `.txt` com "bom dia" |
+
+Os arquivos vão para a **Área de Trabalho** (ou para a pasta em
+`JADE_FILES_BASE_DIR`). Ele **nunca sobrescreve**: se o nome já existe, cria
+`nome_2`, `nome_3`... Perguntas como "como criar um arquivo txt?" não criam
+nada — viram conversa.
+
+> 🔒 Pra desligar a tool, coloque `JADE_FILES_TOOL_ENABLED=false` no `.env`.
+
 ---
 
 ## 4. Como ele decide o que fazer
@@ -216,6 +231,8 @@ As opções que você provavelmente vai querer mexer:
 | `JADE_TTS_VOICE` | `pt-BR-FranciscaNeural` | voz (ex.: `pt-BR-AntonioNeural`) |
 | `JADE_TTS_BACKEND` | `edge` | `edge` (online, melhor) ou `pyttsx3` (offline) |
 | `JADE_SYSTEM_TOOL_ENABLED` | `true` | liga/desliga o controle do PC |
+| `JADE_FILES_TOOL_ENABLED` | `true` | liga/desliga a criação de arquivos |
+| `JADE_FILES_BASE_DIR` | *(Área de Trabalho)* | pasta onde os arquivos são criados |
 | `JADE_CLOUD_PROVIDER` | *(vazio)* | nuvem do roteador: `anthropic`, `openai` ou `gemini` |
 | `JADE_CLOUD_MODEL` | *(vazio)* | nome do modelo nesse provider (você escolhe) |
 
