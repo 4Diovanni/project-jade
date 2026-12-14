@@ -378,7 +378,9 @@ def render_voice(summary: dict, results: list[VoiceResult], *, info: dict, tag: 
         "> A linha *pipeline atual* é o que o `/voice/chat` faz hoje (resposta inteira, "
         "depois o áudio inteiro). A linha *projeção c/ streaming* soma a 1ª frase pronta "
         "e os primeiros bytes do TTS dela: é o que o streaming da 1ª frase daria, "
-        "**ainda não implementado**. Metas comparadas pelo p95.",
+        "**ainda não implementado**. Metas comparadas pelo p95 — com poucas execuções "
+        "(ex.: conversa n=9) o p95 por posição é o próprio **máximo**: um caso longo "
+        "domina a coluna.",
         "",
         "## Latência por etapa",
         "",
