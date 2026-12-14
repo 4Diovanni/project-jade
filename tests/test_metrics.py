@@ -54,8 +54,8 @@ def test_etapas_aninhadas_sao_independentes():
 def test_note_anexa_metadados():
     with metrics.capture() as turn:
         metrics.note(route="local", chunks=6)
-        metrics.note(sources=["CLAUDE.md"])
-    assert turn.meta == {"route": "local", "chunks": 6, "sources": ["CLAUDE.md"]}
+        metrics.note(sources=["GUIA_DO_PROJETO.md"])
+    assert turn.meta == {"route": "local", "chunks": 6, "sources": ["GUIA_DO_PROJETO.md"]}
 
 
 def test_timed_e_noop_fora_de_capture():

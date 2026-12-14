@@ -32,13 +32,16 @@ _collection = None
 
 def iter_vault_notes(vault: Path | None = None):
     """Percorre o vault retornando os arquivos de texto (.md/.txt) a indexar,
-    pulando `settings.VAULT_IGNORE` e as notas internas da Jade."""
+    pulando `settings.VAULT_IGNORE`, pastas ocultas e as notas internas da Jade."""
     vault = (vault or settings.OBSIDIAN_VAULT_PATH).resolve()
     meta = _meta_notes()
     for pattern in ("*.md", "*.txt"):
         for f in vault.rglob(pattern):
-            parts = set(f.relative_to(vault).parts)
-            if parts & settings.VAULT_IGNORE:
+            rel_parts = f.relative_to(vault).parts
+            if set(rel_parts) & settings.VAULT_IGNORE:
+                continue
+            # Pastas ocultas (config local de editores/ferramentas) nunca entram.
+            if any(part.startswith(".") for part in rel_parts[:-1]):
                 continue
             if f.name in meta:
                 continue

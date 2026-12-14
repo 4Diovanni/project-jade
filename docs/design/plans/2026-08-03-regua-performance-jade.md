@@ -1,6 +1,5 @@
 # A Régua — Instrumentação e Benchmark da Jade — Plano de Implementação
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Construir instrumentação de desempenho por etapa e um benchmark determinístico que produza um relatório versionado respondendo, com número, "onde está a Jade hoje".
 
@@ -8,16 +7,16 @@
 
 **Tech Stack:** Python 3.11+, `contextvars`, `dataclasses`, PyYAML (nova dependência de dev), pytest.
 
-**Spec:** `docs/superpowers/specs/2026-08-03-regua-performance-jade-design.md`
+**Spec:** `docs/design/specs/2026-08-03-regua-performance-jade-design.md`
 
 ## Global Constraints
 
-- **Identificadores de código em inglês; comentários e docstrings em PT-BR.** Convenção do projeto (`CLAUDE.md`).
+- **Identificadores de código em inglês; comentários e docstrings em PT-BR.** Convenção do projeto (`GUIA_DO_PROJETO.md`).
 - **Configuração sempre via `core.config.settings`** — nunca `os.getenv` espalhado.
 - **Swallow de exceção usa `contextlib.suppress`** — o Bandit rejeita `try/except/pass`.
 - **O contrato de `ChatSession.send()` não muda:** mesma assinatura, mesmo retorno, mesmo comportamento. Se algum teste existente em `tests/test_chat.py` ou `tests/test_memory.py` precisar mudar, o desenho está errado — pare e reavalie.
 - **A instrumentação é no-op fora de `capture()`.** Nenhum `perf_counter()` deve ser chamado quando não há turno ativo.
-- **Nomes de rota:** as métricas usam `route` com valores `tool` | `local` | `cloud`. O atributo `ChatSession.last_model` continua usando `tool` | `local` | `claude` (o frontend depende dele). O runner do bench lê **sempre** `turn.meta["route"]`, nunca `last_model`.
+- **Nomes de rota:** as métricas usam `route` com valores `tool` | `local` | `cloud`. O atributo `ChatSession.last_model` usa `tool` | `local` | `cloud` (o frontend depende dele). O runner do bench lê **sempre** `turn.meta["route"]`, nunca `last_model`.
 - **Nome da tool de sistema:** `system_control` (de `tools/system_tool.py:112`).
 - **O bench não roda no CI.** Exige Ollama e GPU. Os testes de `core/metrics.py` e de `bench/` rodam no CI **sem LLM**.
 - **Antes de cada commit:** `ruff check . && ruff format .` e `pytest`.
@@ -118,8 +117,8 @@ def test_etapas_aninhadas_sao_independentes():
 def test_note_anexa_metadados():
     with metrics.capture() as turn:
         metrics.note(route="local", chunks=6)
-        metrics.note(sources=["CLAUDE.md"])
-    assert turn.meta == {"route": "local", "chunks": 6, "sources": ["CLAUDE.md"]}
+        metrics.note(sources=["GUIA_DO_PROJETO.md"])
+    assert turn.meta == {"route": "local", "chunks": 6, "sources": ["GUIA_DO_PROJETO.md"]}
 
 
 def test_timed_e_noop_fora_de_capture():
@@ -321,7 +320,7 @@ def test_query_memory_registra_etapas_e_fontes(monkeypatch):
         def query(self, **kwargs):
             return {
                 "documents": [["trecho A", "trecho B"]],
-                "metadatas": [[{"source": "CLAUDE.md"}, {"source": "CLAUDE.md"}]],
+                "metadatas": [[{"source": "GUIA_DO_PROJETO.md"}, {"source": "GUIA_DO_PROJETO.md"}]],
             }
 
     monkeypatch.setattr(memory, "_get_collection", lambda: FakeCollection())
@@ -335,7 +334,7 @@ def test_query_memory_registra_etapas_e_fontes(monkeypatch):
     assert len(out) == 2
     assert {"rag_embed", "rag_search"} <= set(turn.steps)
     assert turn.meta["chunks"] == 2
-    assert turn.meta["sources"] == ["CLAUDE.md"]  # sem repetição
+    assert turn.meta["sources"] == ["GUIA_DO_PROJETO.md"]  # sem repetição
 ```
 
 `tests/test_memory.py` já importa `from core import memory` no topo — nenhum import novo é necessário.
@@ -423,8 +422,8 @@ Em `_pick_llm` (`core/chat.py:81-91`), anotar a rota. Substituir por:
         if r == "cloud":
             llm = self._try_cloud_llm()
             if llm is not None:
-                self.last_model = "claude"
-                note(route="cloud")  # métricas usam "cloud"; last_model, "claude"
+                self.last_model = "cloud"
+                note(route="cloud")
                 return llm
         self.last_model = "local"
         note(route="local")
@@ -818,11 +817,11 @@ Criar `bench/cases/memoria.yaml`:
 # (o vault de leitura é a raiz do repo), então o recall@k é reprodutível.
 - id: mem-modelo-local
   message: "qual modelo local o projeto usa?"
-  expect: { route: local, sources_include: ["CLAUDE.md"] }
+  expect: { route: local, sources_include: ["GUIA_DO_PROJETO.md"] }
 
 - id: mem-stack
   message: "qual é a stack do Project Jade?"
-  expect: { route: local, sources_include: ["CLAUDE.md"] }
+  expect: { route: local, sources_include: ["GUIA_DO_PROJETO.md"] }
 
 - id: mem-arquitetura-memoria
   message: "onde ficam guardadas as conversas da Jade?"
@@ -965,16 +964,16 @@ def test_nome_da_tool_e_conferido():
 
 
 def test_sources_include_exige_todas_as_fontes():
-    caso = _caso({"sources_include": ["CLAUDE.md", "README.md"]})
-    status, falhas = evaluate(caso, _turno({"sources": ["CLAUDE.md"]}), mood_before=0)
+    caso = _caso({"sources_include": ["GUIA_DO_PROJETO.md", "README.md"]})
+    status, falhas = evaluate(caso, _turno({"sources": ["GUIA_DO_PROJETO.md"]}), mood_before=0)
     assert status == "falhou"
     assert "README.md" in falhas[0]
 
 
 def test_sources_include_passa_quando_todas_presentes():
-    caso = _caso({"sources_include": ["CLAUDE.md"]})
+    caso = _caso({"sources_include": ["GUIA_DO_PROJETO.md"]})
     status, _ = evaluate(
-        caso, _turno({"sources": ["outra.md", "CLAUDE.md"]}), mood_before=0
+        caso, _turno({"sources": ["outra.md", "GUIA_DO_PROJETO.md"]}), mood_before=0
     )
     assert status == "ok"
 
@@ -1964,7 +1963,7 @@ git commit -m "feat(bench): runner isolado, health check e comando 'python main.
 
 **Files:**
 - Create: `bench/reports/*.md` e `bench/reports/*.json` (gerados)
-- Modify: `CLAUDE.md`, `.gitignore` (se necessário)
+- Modify: `GUIA_DO_PROJETO.md`, `.gitignore` (se necessário)
 
 **Interfaces:**
 - Consumes: tudo das Tasks 1–6.
@@ -2000,14 +1999,14 @@ Abrir o `.md` gerado e conferir, especificamente, as três hipóteses que o spec
 
 Acrescentar ao final do relatório uma seção `## Leitura` com 3 a 6 linhas em PT-BR resumindo o que os números dizem sobre cada hipótese. Este é o entregável que o usuário pediu.
 
-- [ ] **Step 5: Atualizar o CLAUDE.md**
+- [ ] **Step 5: Atualizar o GUIA_DO_PROJETO.md**
 
 Na seção "Qualidade & Segurança", acrescentar depois da linha do `pytest`:
 
 ```markdown
 - `python main.py bench` — benchmark de desempenho e qualidade das decisões
   (exige Ollama; **não** roda no CI). Escreve `bench/reports/`, com delta contra
-  a execução anterior. Ver `docs/superpowers/specs/2026-08-03-regua-performance-jade-design.md`.
+  a execução anterior. Ver `docs/design/specs/2026-08-03-regua-performance-jade-design.md`.
 ```
 
 Na seção "Estado atual", acrescentar ao final, antes de "**Próximo:**":
@@ -2027,16 +2026,16 @@ Expected: tudo verde.
 - [ ] **Step 7: Commit e abrir o PR**
 
 ```bash
-git add bench/reports/ CLAUDE.md .gitignore
+git add bench/reports/ GUIA_DO_PROJETO.md .gitignore
 git commit -m "feat(bench): baseline de desempenho e qualidade da Jade"
 git push -u origin feat/regua-performance
-gh pr create --title "feat(bench): a régua — instrumentação e benchmark da Jade" --body "Implementa o subprojeto #1 do spec docs/superpowers/specs/2026-08-03-regua-performance-jade-design.md.
+gh pr create --title "feat(bench): a régua — instrumentação e benchmark da Jade" --body "Implementa o subprojeto #1 do spec docs/design/specs/2026-08-03-regua-performance-jade-design.md.
 
 Instrumentação por etapa com custo zero fora do benchmark, casos declarativos em YAML, avaliação determinística das decisões da Jade e relatório versionado com delta.
 
 O baseline commitado é o retrato de onde a Jade está hoje — defeitos incluídos. Ele é a linha de base contra a qual os subprojetos #2 (latência) e #3 (qualidade) vão se provar.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+"
 ```
 
 ---

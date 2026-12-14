@@ -3,7 +3,7 @@
 // devolve { playlists: { nomeDaPlaylist: [faixas] } }; esta função aplica o
 // filtro de busca por grupo e descarta grupos que ficam vazios depois do
 // filtro, mantendo o agrupamento visível na hora de renderizar (spec:
-// docs/superpowers/specs/2026-08-08-spotify-design.md, Objetivos, item 5).
+// docs/design/specs/2026-08-08-spotify-design.md, Objetivos, item 5).
 import { filterTracks } from "./spotify-filter.js";
 
 export function groupLibrary(library, term) {

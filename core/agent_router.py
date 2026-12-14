@@ -5,8 +5,8 @@ nativo do LLM (instável no llama3), cada tool declara `trigger_hints` e valida
 via `accepts()` se sabe executar o comando. Se nenhuma aceitar, a mensagem
 segue para o chat normal (com RAG).
 
-É a base sobre a qual o futuro **roteador dual-model** (Claude p/ complexo,
-llama3 p/ simples) vai ser construído.
+É a base sobre a qual o **roteador dual-model** (modelo de nuvem p/ complexo,
+modelo local p/ simples) foi construído.
 
 **Guarda de composição (Issue #43).** `accepts()` casa substring/regex na
 frase inteira, sem entender posição ou subordinação — "antes de abrir a

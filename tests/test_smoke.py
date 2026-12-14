@@ -30,4 +30,4 @@ def test_config_tem_defaults():
     assert settings.API_PORT > 0
     # Pastas sensíveis que jamais devem ser indexadas no RAG.
     assert ".obsidian" in settings.VAULT_IGNORE
-    assert ".claude" in settings.VAULT_IGNORE
+    assert ".agents" in settings.VAULT_IGNORE

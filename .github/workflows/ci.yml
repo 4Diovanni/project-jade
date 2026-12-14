@@ -30,7 +30,7 @@ jobs:
       - name: Ruff (format)
         run: ruff format --check .
 
-  # Testes de fumaça em cada versão suportada (CLAUDE.md: Python 3.11+).
+  # Testes de fumaça em cada versão suportada (GUIA_DO_PROJETO.md: Python 3.11+).
   test:
     name: Test (py${{ matrix.python-version }})
     runs-on: ubuntu-latest

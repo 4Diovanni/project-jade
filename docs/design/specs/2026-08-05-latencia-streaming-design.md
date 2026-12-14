@@ -2,7 +2,7 @@
 
 **Data:** 2026-08-05
 **Status:** aprovado no brainstorming; pronto para o plano de implementação
-**Escopo:** Subprojeto #2 de 4 (ver `docs/superpowers/specs/2026-08-03-regua-performance-jade-design.md`, seção "Decomposição")
+**Escopo:** Subprojeto #2 de 4 (ver `docs/design/specs/2026-08-03-regua-performance-jade-design.md`, seção "Decomposição")
 
 ## Contexto
 
@@ -350,7 +350,7 @@ streaming não introduziu regressão de desempenho na via síncrona
   arquivo novo/estendido para `/ws/chat`.
 - Rerun do bench pós-implementação, comparado ao relatório mais recente.
 - Este spec e o plano de implementação, commitados em
-  `docs/superpowers/`.
+  `docs/design/`.
 
 ## Riscos
 

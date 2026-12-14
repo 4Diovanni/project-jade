@@ -1,5 +1,5 @@
 <!--
-  Todo PR precisa estar ligado a uma Issue (ver CLAUDE.md → Workflow de trabalho).
+  Todo PR precisa estar ligado a uma Issue (ver GUIA_DO_PROJETO.md → Workflow de trabalho).
   Substitua o número abaixo. PR sem Issue vinculada não é mergeado.
 -->
 Closes #
@@ -20,5 +20,5 @@ Closes #
 - [ ] `pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-311`
 - [ ] `pytest`
 - [ ] Sem segredos no diff (config via `core.config.settings`, valores no `.env`)
-- [ ] Docs atualizadas (`CLAUDE.md` / `README.md` / `docs/`) quando o
+- [ ] Docs atualizadas (`GUIA_DO_PROJETO.md` / `README.md` / `docs/`) quando o
       comportamento ou o setup mudam

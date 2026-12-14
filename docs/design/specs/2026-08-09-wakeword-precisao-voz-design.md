@@ -3,7 +3,7 @@
 **Data:** 2026-08-09
 **Status:** aprovado no brainstorming; pronto para implementação
 **Escopo:** Realiza o Subprojeto #3 ("Daemon de wake-word") previsto em
-`docs/superpowers/specs/2026-07-24-frontend-jade-shell-voz-design.md` §Decomposição,
+`docs/design/specs/2026-07-24-frontend-jade-shell-voz-design.md` §Decomposição,
 mais uma melhoria de acurácia do STT que vale independente do wake-word.
 
 ## Contexto
@@ -221,11 +221,11 @@ Testes que dependem de microfone/modelo real de verdade ficam fora do CI
   `pip install -r requirements-wakeword.txt`).
 - **Alterados:** `interfaces/voice_service.py` (`transcribe`: vad_filter,
   beam_size, initial_prompt); `core/config.py` + `.env.example` (settings
-  novas + `WHISPER_MODEL` default); `main.py` (comando `listen`); `CLAUDE.md`
+  novas + `WHISPER_MODEL` default); `main.py` (comando `listen`); `GUIA_DO_PROJETO.md`
   (Estado atual); `interfaces/api.py` (`_broadcast`, `_wakeword_handle_command`,
   `_run_wakeword_listener`, `_startup_wakeword`); `interfaces/frontend/api.js`
   e `chat.js` (eventos `wake_listening`/`wake_thinking`/`wake_turn`/`wake_error`
-  no orb e nas bolhas de chat); `docs/superpowers/specs/2026-07-24-frontend-jade-shell-voz-design.md`
+  no orb e nas bolhas de chat); `docs/design/specs/2026-07-24-frontend-jade-shell-voz-design.md`
   (marcar #3 como implementado, incluindo a integração com o orb; só o foco de
   janela segue fora de escopo).
 

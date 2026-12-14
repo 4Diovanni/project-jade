@@ -28,6 +28,6 @@ body:
       value: |
         - [ ]
         - [ ] Testes de fumaça em `tests/` (sem depender do LLM/Ollama)
-        - [ ] `CLAUDE.md` atualizado
+        - [ ] `GUIA_DO_PROJETO.md` atualizado
     validations:
       required: true

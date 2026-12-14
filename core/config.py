@@ -89,14 +89,14 @@ class Settings:
     # Distância máxima (Chroma, espaço cosine — ver `_get_collection()`) para um
     # trecho contar como contexto relevante. Acima disso, é descartado.
     # Calibrado em bench/cases/papo.yaml (context: none) vs bench/cases/memoria.yaml
-    # (sources_include) — ver docs/superpowers/specs/2026-08-05-qualidade-rag-roteador-design.md.
+    # (sources_include) — ver docs/design/specs/2026-08-05-qualidade-rag-roteador-design.md.
     RAG_MAX_DISTANCE: float = float(os.getenv("RAG_MAX_DISTANCE", "0.32"))
 
     # ── Voz (Fase 3) ──
     # STT local (faster-whisper): tiny|base|small|medium|large-v3
     # "small" troca um pouco de velocidade por acurácia bem maior que "base" —
     # calibrado depois de erros como "toque" no lugar de "toca" e "ja de" no
-    # lugar de "Jade" (ver docs/superpowers/specs/2026-08-09-wakeword-precisao-voz-design.md).
+    # lugar de "Jade" (ver docs/design/specs/2026-08-09-wakeword-precisao-voz-design.md).
     WHISPER_MODEL: str = os.getenv("JADE_WHISPER_MODEL", "small")
     WHISPER_LANGUAGE: str = os.getenv("JADE_WHISPER_LANGUAGE", "pt")
     # Viés de vocabulário do Whisper: nomes próprios/termos que ele tende a
@@ -188,7 +188,7 @@ class Settings:
     VAULT_IGNORE: set[str] = {
         # Infra do Obsidian / do agente
         ".obsidian",
-        ".claude",
+        ".agents",
         ".github",
         # Controle de versão e ambientes
         ".git",
@@ -218,7 +218,7 @@ class Settings:
         "bench",
         # Planos e specs de implementação (artefatos de processo). São longos e
         # sozinhos chegaram a 31% do índice, competindo com o resto. A Jade
-        # conhece o projeto por README/CLAUDE/arquitetura, que ficam na raiz.
+        # conhece o projeto por README/GUIA_DO_PROJETO/arquitetura, que ficam na raiz.
         # Tire daqui se quiser que ela leia o histórico de implementação.
         "docs",
         # Manifestos de dependência: texto sem valor semântico para a Jade

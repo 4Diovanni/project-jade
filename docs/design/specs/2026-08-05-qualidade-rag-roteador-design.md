@@ -2,7 +2,7 @@
 
 **Data:** 2026-08-05
 **Status:** aprovado no brainstorming; pronto para o plano de implementação
-**Escopo:** Subprojeto #3 de 4 (ver `docs/superpowers/specs/2026-08-03-regua-performance-jade-design.md`, seção "Decomposição")
+**Escopo:** Subprojeto #3 de 4 (ver `docs/design/specs/2026-08-03-regua-performance-jade-design.md`, seção "Decomposição")
 
 ## Contexto
 
@@ -98,7 +98,7 @@ Nova setting, no padrão das demais entradas de RAG:
 
 ```python
 # Distância máxima (Chroma) para um trecho contar como contexto relevante.
-# Acima disso, o trecho é descartado — ver docs/superpowers/specs/2026-08-05-qualidade-rag-roteador-design.md.
+# Acima disso, o trecho é descartado — ver docs/design/specs/2026-08-05-qualidade-rag-roteador-design.md.
 RAG_MAX_DISTANCE: float = float(os.getenv("RAG_MAX_DISTANCE", "0.0"))  # placeholder — ver "Calibração"
 ```
 
@@ -238,7 +238,7 @@ quando `ANTHROPIC_API_KEY` está configurada.
 - Novo relatório de bench pós-implementação, com Delta contra o baseline
   commitado.
 - Este spec e o plano de implementação, commitados em
-  `docs/superpowers/`.
+  `docs/design/`.
 
 ## Riscos
 

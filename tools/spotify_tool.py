@@ -9,7 +9,7 @@ Colisão real com tools/system_tool.py: "pesquisa"/"procura"/"busca" também
 disparam a busca web do SystemControlTool. Resolvida em duas partes: esta
 tool é registrada ANTES de SystemControlTool em tools/registry.py, e
 accepts() só aceita busca/sync se a mensagem citar "spotify" ou
-"música(s)" — ver docs/superpowers/specs/2026-08-08-spotify-design.md.
+"música(s)" — ver docs/design/specs/2026-08-08-spotify-design.md.
 
 O parsing (`_parse`) é uma função pura e testável; a execução (`_run_*`)
 fica separada e delega pra core.spotify."""
@@ -30,7 +30,7 @@ _SPOTIFY_HINT = ("spotify", "música", "musica", "músicas", "musicas")
 # mensagem, âncorados com `^` e delimitados por `\b` (palavra inteira). Sem
 # isso, substring matching sequestra conversa normal: "compõe", "propõe",
 # "estoque" contêm "põe"/"poe" mas não são comandos de tocar música (ver
-# achado #1 da whole-branch review, docs/superpowers/plans/2026-08-08-spotify-integracao.md).
+# achado #1 da whole-branch review, docs/design/plans/2026-08-08-spotify-integracao.md).
 _PLAY_RE = re.compile(
     r"^\s*(?:" + "|".join(_PLAY) + r")\b\s*(.*)$",
     re.IGNORECASE,

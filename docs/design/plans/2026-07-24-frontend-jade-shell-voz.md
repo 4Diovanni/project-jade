@@ -1,6 +1,5 @@
 # Frontend da Jade #1 (Shell + Voz) — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Entregar a primeira UI local da Jade — layout de 3 zonas (threads + chat + orb JARVIS), conversa por texto e voz push-to-talk com TTS automático, orb Canvas reativo à amplitude real, e trava de um-turno-por-vez.
 
@@ -444,7 +443,7 @@ git commit -m "feat(frontend): casca HTML/CSS do layout de 3 zonas (tema verde)"
 - Produces:
   - `createStore(initial?) -> { get(), set(patch), subscribe(fn) -> unsubscribe }` (state.js). Estado inicial default: `{ busy: false, muted: false, currentThread: null }`.
   - `amplitudeToVisual(bytes: Uint8Array|number[]) -> { energy: number, radius: number, glow: number }` (orb-visual.js). `energy` ∈ [0,1]; `radius`/`glow` crescem com a energia.
-  - `modelBadge(model: string) -> string` (format.js): `"claude"→"☁️ Claude"`, `"llama3"→"local"`, `"tool"→"ação"`, outro→`""`.
+  - `modelBadge(model: string) -> string` (format.js): `"cloud"→"☁ nuvem"`, `"llama3"→"local"`, `"tool"→"ação"`, outro→`""`.
 
 - [ ] **Step 1: Escrever os testes que falham**
 
@@ -516,7 +515,7 @@ import assert from "node:assert/strict";
 import { modelBadge } from "../lib/format.js";
 
 test("mapeia os modelos conhecidos", () => {
-  assert.equal(modelBadge("claude"), "☁️ Claude");
+  assert.equal(modelBadge("cloud"), "☁ nuvem");
   assert.equal(modelBadge("llama3"), "local");
   assert.equal(modelBadge("tool"), "ação");
 });
@@ -579,7 +578,7 @@ export function amplitudeToVisual(bytes) {
 
 ```javascript
 // Rótulo curto de qual "cérebro" respondeu o turno. Puro.
-const LABELS = { claude: "☁️ Claude", llama3: "local", tool: "ação" };
+const LABELS = { cloud: "☁ nuvem", llama3: "local", tool: "ação" };
 
 export function modelBadge(model) {
   return LABELS[model] || "";
