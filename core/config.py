@@ -139,12 +139,14 @@ class Settings:
         os.getenv("JADE_SYSTEM_TOOL_ENABLED", "true").strip().lower() != "false"
     )
 
-    # ── Roteador dual-model (Qwen3 local + Claude na nuvem) ──
-    # Provider "nuvem" para perguntas complexas/informativas.
-    CLOUD_PROVIDER: str = os.getenv("JADE_CLOUD_PROVIDER", "anthropic")
-    # Modelo do Claude. Precisa de ANTHROPIC_API_KEY (≠ assinatura Claude Pro).
-    ANTHROPIC_MODEL: str = os.getenv("ANTHROPIC_MODEL", "claude-opus-4-8")
-    # Liga o roteamento; só escala para a nuvem se houver chave (senão fica local).
+    # ── Roteador dual-model (modelo local + nuvem) ──
+    # Provider "nuvem" para perguntas complexas/informativas: anthropic | openai |
+    # gemini. Vazio = roteamento desligado, tudo fica no modelo local.
+    CLOUD_PROVIDER: str = os.getenv("JADE_CLOUD_PROVIDER", "").strip().lower()
+    # Nome do modelo no provider escolhido — sem valor padrão: você escolhe no .env.
+    CLOUD_MODEL: str = os.getenv("JADE_CLOUD_MODEL", "").strip()
+    # Liga o roteamento; só escala para a nuvem se provider, chave e modelo
+    # estiverem configurados (senão fica local).
     ROUTER_ENABLED: bool = os.getenv("JADE_ROUTER_ENABLED", "true").strip().lower() != "false"
 
     # ── Personalidade & memória viva ──

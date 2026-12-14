@@ -146,14 +146,15 @@ A cada mensagem, o Jade primeiro verifica se é um **comando** (abrir app, volum
 busca). Se for, ele age. Se não, **conversa** — buscando nas suas anotações
 quando fizer sentido.
 
-**Dois cérebros (roteador dual-model):** se você configurar uma `ANTHROPIC_API_KEY`,
-o Jade manda perguntas **informativas/complexas** (ex.: "como preparar tal receita")
-para o **Claude** (nuvem, mais capaz), e mantém no **Qwen3** (local) a conversa
-comum e tudo que toca suas **notas pessoais** — privacidade. Sem chave, fica 100%
-no Qwen3. No chat, um selo `☁️claude` indica quando a resposta veio da nuvem.
+**Dois cérebros (roteador dual-model):** se você configurar um modelo de nuvem
+no `.env` — `JADE_CLOUD_PROVIDER` (`anthropic`, `openai` ou `gemini`), a chave de
+API desse provider e `JADE_CLOUD_MODEL` (o nome do modelo) —, o Jade manda
+perguntas **informativas/complexas** (ex.: "como preparar tal receita") para a
+**nuvem** (mais capaz), e mantém no **Qwen3** (local) a conversa comum e tudo que
+toca suas **notas pessoais** — privacidade. Sem essa configuração, fica 100% no
+Qwen3. No chat, um selo `☁ nuvem` indica quando a resposta veio da nuvem.
 
-> A chave vem do <https://console.anthropic.com> (uso pago por token) — é
-> **diferente** da assinatura Claude Pro do site/app, que não dá acesso à API.
+> A chave de API vem do console do provider escolhido (uso pago por token).
 
 ---
 
@@ -215,6 +216,8 @@ As opções que você provavelmente vai querer mexer:
 | `JADE_TTS_VOICE` | `pt-BR-FranciscaNeural` | voz (ex.: `pt-BR-AntonioNeural`) |
 | `JADE_TTS_BACKEND` | `edge` | `edge` (online, melhor) ou `pyttsx3` (offline) |
 | `JADE_SYSTEM_TOOL_ENABLED` | `true` | liga/desliga o controle do PC |
+| `JADE_CLOUD_PROVIDER` | *(vazio)* | nuvem do roteador: `anthropic`, `openai` ou `gemini` |
+| `JADE_CLOUD_MODEL` | *(vazio)* | nome do modelo nesse provider (você escolhe) |
 
 > **Segredos** (chaves de API) ficam **só** no `.env`, que nunca vai para o
 > GitHub. Suas notas e conversas também são privadas.

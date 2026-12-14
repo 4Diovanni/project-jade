@@ -74,7 +74,7 @@ def test_run_case_pula_nuvem_sem_chave(monkeypatch):
     monkeypatch.setattr(runner_mod, "ChatSession", _fake_chat_session())
     r = runner_mod.run_case(_caso({"route": "cloud"}), cloud_ok=False)
     assert r.status == "pulado"
-    assert "ANTHROPIC_API_KEY" in r.detail
+    assert "nuvem" in r.detail
 
 
 def test_run_case_captura_excecao(monkeypatch):

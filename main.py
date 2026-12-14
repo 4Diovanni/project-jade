@@ -110,7 +110,7 @@ def run_cli() -> None:
         except Exception as e:
             print(f"❌ Erro ao responder.\n{_provider_hint(e)}\n")
             continue
-        tag = " ☁️claude" if session.last_model == "claude" else ""
+        tag = " ☁nuvem" if session.last_model == "cloud" else ""
         print(f"jade{tag} › {reply}\n")
 
 

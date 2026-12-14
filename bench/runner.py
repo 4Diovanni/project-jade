@@ -15,7 +15,7 @@ específico da máquina** e varia conforme o usuário conversa; não compare o n
 entre ambientes diferentes.
 
 Isso **não** se conserta pondo `obsidian_notes` em `settings.VAULT_IGNORE` — isso
-quebraria a memória de longo prazo, que é uma feature deliberada (ver `CLAUDE.md`
+quebraria a memória de longo prazo, que é uma feature deliberada (ver `GUIA_DO_PROJETO.md`
 e `core/journal.py`). A correção certa é dar ao bench uma coleção Chroma própria,
 montada só com documentos rastreados pelo git; é mudança de desenho, para um
 subprojeto futuro.
@@ -119,7 +119,7 @@ def run_case(case: Case, *, cloud_ok: bool) -> Result:
             case_id=case.id,
             category=case.category,
             status="pulado",
-            detail="rota 'cloud' exige ANTHROPIC_API_KEY configurada",
+            detail="rota 'cloud' exige provider, chave e modelo de nuvem configurados",
             meta={"_expect": dict(case.expect)},
         )
 
@@ -194,7 +194,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if not cloud_available():
-        print("ℹ️  Sem ANTHROPIC_API_KEY: os casos de rota 'cloud' serão pulados.\n")
+        print(
+            "ℹ️  Nuvem não configurada (JADE_CLOUD_PROVIDER/JADE_CLOUD_MODEL/chave): os casos de rota 'cloud' serão pulados.\n"
+        )
 
     total = len(cases) * args.repeat
     resultados: list[Result] = []
