@@ -231,3 +231,24 @@ def test_pergunta_dentro_do_conteudo_nao_bloqueia_o_pedido():
     assert kind == "create"
     assert req.filename == "receita"
     assert req.content.startswith("como fazer bolo")
+
+
+@pytest.mark.parametrize(
+    ("mensagem", "conteudo"),
+    [
+        (
+            "faça um arquivo md chamado receita com a receita de bolo escrita nele",
+            "receita de bolo",
+        ),
+        ("crie um arquivo txt com bolo escrito nele", "bolo"),
+        ("crie um arquivo txt com o texto bolo de cenoura escrito nele", "bolo de cenoura"),
+        (
+            "crie um arquivo txt onde vai estar escrito eu amo minha namorada",
+            "eu amo minha namorada",
+        ),
+    ],
+)
+def test_conteudo_com_x_escrito_nele(mensagem, conteudo):
+    kind, req = _parse(mensagem)
+    assert kind == "create"
+    assert req.content == conteudo

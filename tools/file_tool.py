@@ -101,6 +101,12 @@ _WINDOWS_RESERVED = frozenset(
 )
 # Teto de tentativas nome_2, nome_3... antes de desistir.
 _MAX_NAME_ATTEMPTS = 1000
+# "com [o texto|a frase|o/a] X escrito/escrita nele/nela/dentro".
+_FRAMED_CONTENT = re.compile(
+    r"\bcom\s+(?:(?:o\s+texto|a\s+frase|o\s+conte[úu]do)\s+|(?:o|a|os|as)\s+)?"
+    r"(.+?)\s+escrit[oa]s?\s+(?:nele|nela|dentro)\b",
+    re.IGNORECASE,
+)
 _QUOTED = re.compile(r"[\"“]([^\"”]+)[\"”]|'([^']+)'")
 
 
@@ -148,6 +154,11 @@ def _extract_content(query: str) -> str:
     quoted = _QUOTED.search(query)
     if quoted:
         return (quoted.group(1) or quoted.group(2)).strip()
+
+    # "com X escrito nele": o conteúdo é o X entre "com" e "escrito".
+    framed = _FRAMED_CONTENT.search(query)
+    if framed:
+        return framed.group(1).strip(" .!\"'“”")
 
     low = query.lower()
     for marker in _CONTENT_MARKERS:
