@@ -326,3 +326,24 @@ def test_startup_wakeword_sobe_thread_daemon_quando_ligado(monkeypatch):
 
     assert len(threads_criadas) == 1
     assert threads_criadas[0].daemon is True
+
+
+def test_lifespan_dispara_tarefas_de_inicio(monkeypatch):
+    """Ao subir a API (TestClient como context manager roda o lifespan), o
+    sync do Spotify e o wake-word são disparados uma vez cada."""
+    chamadas = []
+
+    async def _wake_fake():
+        chamadas.append("wakeword")
+
+    monkeypatch.setattr(api_mod, "_startup_spotify_sync", lambda: chamadas.append("spotify"))
+    monkeypatch.setattr(api_mod, "_startup_wakeword", _wake_fake)
+
+    with TestClient(api_mod.app):
+        pass
+
+    assert chamadas == ["spotify", "wakeword"]
+
+
+def test_api_nao_usa_on_event_obsoleto():
+    assert "on_event" not in Path(api_mod.__file__).read_text(encoding="utf-8")

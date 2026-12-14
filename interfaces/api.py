@@ -9,6 +9,8 @@ import re
 import shutil
 import tempfile
 import threading
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import (
@@ -28,7 +30,17 @@ from core.chat import ChatSession
 from core.config import settings
 from core.journal import parse_conversation_note
 
-app = FastAPI(title="Project Jade", version="0.1.0")
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Ciclo de vida da API: dispara as tarefas de fundo ao subir o servidor.
+    As funções são resolvidas na hora da chamada, então podem viver mais abaixo."""
+    _startup_spotify_sync()
+    await _startup_wakeword()
+    yield
+
+
+app = FastAPI(title="Project Jade", version="0.1.0", lifespan=_lifespan)
 logger = logging.getLogger(__name__)
 
 # Fase 1: uma única sessão de conversa (assistente pessoal = 1 usuário local).
@@ -62,7 +74,6 @@ async def _broadcast(payload: dict) -> None:
             _ws_clients.discard(ws)
 
 
-@app.on_event("startup")
 def _startup_spotify_sync() -> None:
     """Dispara um resync do cache do Spotify em segundo plano, se a conta já
     estiver conectada e o cache estiver velho — mesmo papel do disparo de
@@ -134,7 +145,6 @@ def _run_wakeword_listener(loop: asyncio.AbstractEventLoop) -> None:
         logger.exception("Wake-word encerrou com um erro inesperado")
 
 
-@app.on_event("startup")
 async def _startup_wakeword() -> None:
     """Se `JADE_WAKEWORD_ENABLED=true`, sobe a escuta contínua por "ok jade"
     como thread de fundo, integrada ao frontend (ver `_run_wakeword_listener`
