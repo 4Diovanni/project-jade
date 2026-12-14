@@ -61,12 +61,14 @@ Pipeline em `.github/workflows/` + `.pre-commit-config.yaml`. Rode localmente:
 - `bandit -c pyproject.toml -r core tools interfaces bench main.py` — SAST.
 - `pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-311` — vulnerabilidades de deps (a exceção é o CVE do servidor HTTP do ChromaDB, que não usamos; ver SECURITY.md).
 - `pytest` — testes de fumaça (não dependem do LLM/Ollama).
+- `node --test "interfaces/frontend/__tests__/*.test.js"` — testes do frontend
+  (Node 22+, sem dependências; também roda no CI).
 - `python main.py bench` — benchmark de desempenho e qualidade das decisões
   (exige Ollama; **não** roda no CI). Escreve `bench/reports/`, com delta contra
   a execução anterior. Ver `docs/design/specs/2026-08-03-regua-performance-jade-design.md`.
 
 Para swallow de exceção use `contextlib.suppress` (Bandit rejeita try/except/pass).
-Segredos só no `.env`. CI: `ci.yml` (lint+test), `security.yml` (bandit/pip-audit/gitleaks), `codeql.yml`.
+Segredos só no `.env`. CI: `ci.yml` (lint+test+frontend), `security.yml` (bandit/pip-audit/gitleaks), `codeql.yml`.
 
 ## Estado atual
 **Fases 1 e 2 concluídas.**

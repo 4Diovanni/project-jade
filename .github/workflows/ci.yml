@@ -57,3 +57,17 @@ jobs:
 
       - name: Testes
         run: pytest
+
+  # Testes do frontend (JS puro, sem dependências): runner nativo do Node.
+  frontend:
+    name: Frontend (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+
+      - name: Testes do frontend
+        run: node --test "interfaces/frontend/__tests__/*.test.js"

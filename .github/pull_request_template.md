@@ -19,6 +19,7 @@ Closes #
 - [ ] `bandit -c pyproject.toml -r core tools interfaces bench main.py`
 - [ ] `pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-311`
 - [ ] `pytest`
+- [ ] `node --test "interfaces/frontend/__tests__/*.test.js"`
 - [ ] Sem segredos no diff (config via `core.config.settings`, valores no `.env`)
 - [ ] Docs atualizadas (`GUIA_DO_PROJETO.md` / `README.md` / `docs/`) quando o
       comportamento ou o setup mudam

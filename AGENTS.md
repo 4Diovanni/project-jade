@@ -25,7 +25,8 @@ na `main`.**
    `refactor:`, `chore:`).
 4. **Rode o pipeline local** (ver *Qualidade & Segurança* no `GUIA_DO_PROJETO.md`):
    `ruff check . && ruff format .` · `bandit -c pyproject.toml -r core tools interfaces bench main.py` ·
-   `pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-311` · `pytest`.
+   `pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-311` · `pytest` ·
+   `node --test "interfaces/frontend/__tests__/*.test.js"`.
 5. **Abra o PR** com `Closes #<n>` na primeira linha do corpo, seguindo
    `.github/pull_request_template.md`.
 6. **Espere o CI verde** (`ci.yml`, `security.yml`, `codeql.yml`) e faça o merge
