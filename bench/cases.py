@@ -79,14 +79,23 @@ def _load_file(path: Path) -> list[Case]:
     return casos
 
 
-def load_cases(path: str | Path) -> list[Case]:
+#: Categoria dos casos de voz (`voz.yaml`): rodam só em `bench --voice`, porque
+#: medem o caminho falado (STT → Jade → TTS) com tools simuladas.
+VOICE_CATEGORY = "voz"
+
+
+def load_cases(path: str | Path, *, exclude: frozenset[str] = frozenset()) -> list[Case]:
     """Carrega os casos de um arquivo .yaml ou de um diretório inteiro.
 
     A categoria de cada caso é o nome do arquivo (sem extensão). Ids precisam
-    ser únicos em toda a carga.
+    ser únicos em toda a carga. `exclude` pula categorias ao carregar um
+    diretório (o bench de texto pula `voz`).
     """
     p = Path(path)
-    arquivos = sorted(p.glob("*.yaml")) if p.is_dir() else [p]
+    if p.is_dir():
+        arquivos = [a for a in sorted(p.glob("*.yaml")) if a.stem not in exclude]
+    else:
+        arquivos = [p]
     if not arquivos:
         raise CaseError(f"nenhum arquivo de casos encontrado em {p}")
 
