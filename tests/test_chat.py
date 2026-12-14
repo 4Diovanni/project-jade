@@ -1,7 +1,7 @@
 """Testes do orquestrador de conversa (core.chat.ChatSession).
 
 O `send()` costura humor → tool → RAG → escolha de modelo. Estes testes cobrem
-os três ramos de resposta (tool, modelo local, Claude nuvem) com LLM e tools
+os três ramos de resposta (tool, modelo local, modelo de nuvem) com LLM e tools
 **mockados** — sem Ollama, sem rede e sem escrever no vault (CI-safe).
 """
 
@@ -55,7 +55,7 @@ class FakeTool:
 @pytest.fixture(autouse=True)
 def _isola_efeitos(monkeypatch):
     """Neutraliza efeitos colaterais de send() que tocariam o vault/Ollama."""
-    # __init__ e _get_cloud_llm chamam get_llm() → não queremos Ollama/Claude reais.
+    # __init__ e _get_cloud_llm chamam get_llm() → não queremos Ollama/nuvem reais.
     monkeypatch.setattr(chat_mod, "get_llm", lambda *a, **k: FakeLLM())
     # mood.register e build_system_prompt escrevem notas no vault — neutraliza.
     monkeypatch.setattr("core.mood.register", lambda message: (0, "neutra"))
@@ -114,7 +114,7 @@ def test_send_sem_tools_vai_direto_ao_modelo(monkeypatch):
     assert sess.last_model == "local"
 
 
-# ── Ramo 3: modelo nuvem (Claude) ──
+# ── Ramo 3: modelo de nuvem ──
 def test_send_pergunta_informativa_escala_para_a_nuvem(monkeypatch):
     monkeypatch.setattr(chat_mod, "route", lambda message: None)
     monkeypatch.setattr(chat_mod, "cloud_available", lambda: True)
@@ -124,7 +124,7 @@ def test_send_pergunta_informativa_escala_para_a_nuvem(monkeypatch):
     out = sess.send("me explique o que é fotossíntese")
 
     assert out == "resposta do modelo"
-    assert sess.last_model == "claude"
+    assert sess.last_model == "cloud"
 
 
 # ── RAG decide has_context (fim-a-fim, sem mockar choose_route) ──
@@ -143,7 +143,7 @@ def test_send_sem_contexto_do_rag_alcanca_a_nuvem(monkeypatch):
     out = sess.send("me explique o que é fotossíntese")
 
     assert out == "resposta do modelo"
-    assert sess.last_model == "claude"
+    assert sess.last_model == "cloud"
 
 
 def test_send_com_contexto_do_rag_fica_local_mesmo_informativa(monkeypatch):

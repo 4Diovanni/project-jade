@@ -1,6 +1,5 @@
 # Latência — streaming, sync_vault assíncrono, poda de histórico e lock de sessão — Plano de Implementação
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Fazer `core/chat.py::ChatSession` expor um gerador de streaming (`stream()`), consumido por um WebSocket novo (`/ws/chat`); tornar `sync_vault()` assíncrono desde a criação da sessão; podar `_history` por número de turnos; e serializar `/chat`, `/ws/chat` e `/voice/chat` com um lock único, sem corromper o histórico compartilhado.
 
@@ -8,11 +7,11 @@
 
 **Tech Stack:** Python 3.11+, FastAPI/Starlette (WebSocket nativo, sem dependência nova — `uvicorn[standard]` já traz `websockets`), `threading`/`asyncio` da stdlib, `httpx.AsyncClient`/`ASGITransport` para testar concorrência real (já é dependência de dev), JavaScript puro (`node:test` para os testes de frontend, sem npm/bundler).
 
-**Spec:** `docs/superpowers/specs/2026-08-05-latencia-streaming-design.md`
+**Spec:** `docs/design/specs/2026-08-05-latencia-streaming-design.md`
 
 ## Global Constraints
 
-- **Identificadores de código em inglês; comentários e docstrings em PT-BR.** Convenção do projeto (`CLAUDE.md`).
+- **Identificadores de código em inglês; comentários e docstrings em PT-BR.** Convenção do projeto (`GUIA_DO_PROJETO.md`).
 - **Configuração sempre via `core.config.settings`** — nunca `os.getenv` espalhado.
 - **Swallow de exceção usa `contextlib.suppress`** — o Bandit rejeita `try/except/pass`.
 - **O contrato de `ChatSession.send()` não muda:** mesma assinatura (`message: str) -> str`), mesmo retorno, mesmos efeitos colaterais. As asserções dos testes já existentes em `tests/test_chat.py` não podem mudar — só acréscimo de testes novos.
@@ -217,7 +216,7 @@ import threading
 Trocar:
 
 ```python
-        #: qual cérebro respondeu o último turno: "tool" | "local" | "claude"
+        #: qual cérebro respondeu o último turno: "tool" | "local" | "cloud"
         self.last_model: str | None = None
         self._synced = False  # sincroniza o vault (arquivos novos) na 1ª busca
 ```
@@ -225,7 +224,7 @@ Trocar:
 Por:
 
 ```python
-        #: qual cérebro respondeu o último turno: "tool" | "local" | "claude"
+        #: qual cérebro respondeu o último turno: "tool" | "local" | "cloud"
         self.last_model: str | None = None
         # Sincroniza o vault (arquivos novos/alterados) em background, desde a
         # criação da sessão — não só antes da 1ª busca do RAG. Quando a sessão

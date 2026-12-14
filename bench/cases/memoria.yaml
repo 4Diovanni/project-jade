@@ -6,11 +6,11 @@
 # Ver o docstring de `bench/runner.py`.
 - id: mem-modelo-local
   message: "qual modelo local o projeto usa?"
-  expect: { route: local, sources_include: ["CLAUDE.md"] }
+  expect: { route: local, sources_include: ["GUIA_DO_PROJETO.md"] }
 
 - id: mem-stack
   message: "qual é a stack do Project Jade?"
-  expect: { route: local, sources_include: ["CLAUDE.md"] }
+  expect: { route: local, sources_include: ["GUIA_DO_PROJETO.md"] }
 
 - id: mem-arquitetura-memoria
   message: "onde ficam guardadas as conversas da Jade?"

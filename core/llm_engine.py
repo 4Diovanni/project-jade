@@ -1,16 +1,23 @@
 """Factory do LLM — devolve o modelo de chat conforme o provider.
 
 `get_llm()` usa o provider padrão (`JADE_LLM_PROVIDER`, normalmente Ollama);
-`get_llm("anthropic")` devolve o Claude para o roteador dual-model.
+`get_llm(settings.CLOUD_PROVIDER)` devolve o modelo de nuvem do roteador dual-model
+(nome do modelo em `JADE_CLOUD_MODEL`).
 Os imports de cada provider são preguiçosos, para que faltar a lib de um
 provider que você não usa não quebre o import.
 """
 
 from __future__ import annotations
 
-import os
-
 from core.config import settings
+
+
+def _require_model(provider: str) -> str:
+    """Nome do modelo para um provider de nuvem — sempre de `JADE_CLOUD_MODEL`,
+    nunca fixo no código."""
+    if not settings.CLOUD_MODEL:
+        raise RuntimeError(f"Defina JADE_CLOUD_MODEL no .env para usar o provider {provider}.")
+    return settings.CLOUD_MODEL
 
 
 def get_llm(provider: str | None = None, *, temperature: float | None = None):
@@ -47,12 +54,13 @@ def get_llm(provider: str | None = None, *, temperature: float | None = None):
     if provider == "openai":
         if not settings.OPENAI_API_KEY:
             raise RuntimeError("Defina OPENAI_API_KEY no .env para usar o provider openai.")
+        model = _require_model("openai")
         try:
             from langchain_openai import ChatOpenAI  # pyright: ignore[reportMissingImports]
         except ImportError as e:  # pragma: no cover
             raise RuntimeError("Rode: pip install langchain-openai") from e
         return ChatOpenAI(
-            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+            model=model,
             api_key=settings.OPENAI_API_KEY,
             temperature=0.7,
         )
@@ -60,19 +68,32 @@ def get_llm(provider: str | None = None, *, temperature: float | None = None):
     if provider == "anthropic":
         if not settings.ANTHROPIC_API_KEY:
             raise RuntimeError("Defina ANTHROPIC_API_KEY no .env para usar o provider anthropic.")
+        model = _require_model("anthropic")
         try:
             from langchain_anthropic import ChatAnthropic
         except ImportError as e:  # pragma: no cover
             raise RuntimeError("Rode: pip install langchain-anthropic") from e
-        # NÃO passar temperature: modelos Opus 4.8 / Sonnet 5 rejeitam o parâmetro.
-        # O __init__ real do ChatAnthropic é (*args, **kwargs) — pydantic monta a
+        # Não passar temperature para este provider: alguns modelos rejeitam o
+        # parâmetro. O __init__ real do ChatAnthropic é (*args, **kwargs) — pydantic monta a
         # validação em runtime; o stub estático do pyright não reflete isso e
         # acusa parâmetro/assinatura errados que na prática funcionam (testado).
         return ChatAnthropic(  # pyright: ignore[reportCallIssue]
-            model=settings.ANTHROPIC_MODEL,  # pyright: ignore[reportCallIssue]
+            model=model,  # pyright: ignore[reportCallIssue]
             api_key=settings.ANTHROPIC_API_KEY,
             max_tokens=4096,  # pyright: ignore[reportCallIssue]
             timeout=60,
         )
+
+    if provider == "gemini":
+        if not settings.GEMINI_API_KEY:
+            raise RuntimeError("Defina GEMINI_API_KEY no .env para usar o provider gemini.")
+        model = _require_model("gemini")
+        try:
+            from langchain_google_genai import (  # pyright: ignore[reportMissingImports]
+                ChatGoogleGenerativeAI,
+            )
+        except ImportError as e:  # pragma: no cover
+            raise RuntimeError("Rode: pip install langchain-google-genai") from e
+        return ChatGoogleGenerativeAI(model=model, google_api_key=settings.GEMINI_API_KEY)
 
     raise ValueError(f"Provider de LLM desconhecido: {provider!r}")

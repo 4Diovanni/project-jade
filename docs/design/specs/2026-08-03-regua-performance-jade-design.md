@@ -20,7 +20,7 @@ código levantou seis hipóteses, nenhuma delas verificável sem medição:
    `local` sempre que `has_context` é verdadeiro (`core/model_router.py:70`), e
    `query_memory()` devolve o top-k sem nenhum limiar de distância
    (`core/memory.py:144`). Com o vault indexado, *sempre* volta contexto — logo,
-   `has_context` é sempre `True` e o Claude nunca é chamado. Se confirmado, uma
+   `has_context` é sempre `True` e a nuvem nunca é chamada. Se confirmado, uma
    feature documentada no README e na arquitetura nunca roda.
 2. **`/chat` não faz streaming.** A resposta inteira é montada antes de voltar ao
    frontend; a tela fica parada durante toda a geração.
@@ -158,7 +158,7 @@ Além dos tempos, cada turno registra:
   `prompt_eval_count`. Dão **tok/s real e tamanho de prompt em tokens de
   verdade**, não estimativa por caractere.
 
-Provedores que não devolvam esses campos (Claude, por exemplo) simplesmente não
+Provedores que não devolvam esses campos (alguns de nuvem, por exemplo) simplesmente não
 os registram; o relatório omite as métricas correspondentes para aquela rota.
 
 ### `bench/`
@@ -193,7 +193,7 @@ torna a regressão visível.
 
 - id: memoria-modelo-local
   message: "qual modelo local o projeto usa?"
-  expect: { route: local, sources_include: ["CLAUDE.md"] }
+  expect: { route: local, sources_include: ["GUIA_DO_PROJETO.md"] }
 
 - id: papo-curto
   message: "oi, tudo bem?"
@@ -220,7 +220,7 @@ Chaves de `expect`, todas opcionais:
 |---|---|---|
 | Tools | 5 | Abrir app, volume, busca web — **incluindo 2 negativos**: "quero abrir meu coração" não pode virar comando de sistema. |
 | Conhecimento geral | 5 | Perguntas informativas que deveriam escalar para a nuvem. |
-| Memória do vault | 6 | Perguntas cuja resposta está em `CLAUDE.md`, `README.md`, `projeto_jade_arquitetura.md`, com `sources_include`. |
+| Memória do vault | 6 | Perguntas cuja resposta está em `GUIA_DO_PROJETO.md`, `README.md`, `projeto_jade_arquitetura.md`, com `sources_include`. |
 | Papo curto | 4 | Saudações e agradecimentos: rota local e `context: none`. |
 | Humor | 3 | Rudeza, gentileza e pedido de desculpa movendo o nível na direção esperada. |
 

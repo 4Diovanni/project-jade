@@ -36,7 +36,7 @@
       }
     },
     {
-      "query": "file:\"README\" OR file:\"CLAUDE\" OR file:\"projeto_jade_arquitetura\" OR file:\"COMO_USAR\" OR file:\"SECURITY\"",
+      "query": "file:\"README\" OR file:\"GUIA_DO_PROJETO\" OR file:\"projeto_jade_arquitetura\" OR file:\"COMO_USAR\" OR file:\"SECURITY\"",
       "color": {
         "a": 1,
         "rgb": 1483424

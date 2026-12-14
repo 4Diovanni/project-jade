@@ -19,9 +19,10 @@ def test_iter_vault_notes_pula_pastas_ignoradas(tmp_path):
     obs = tmp_path / ".obsidian"
     obs.mkdir()
     (obs / "workspace.md").write_text("segredo do editor", encoding="utf-8")
-    claude = tmp_path / ".claude"
-    claude.mkdir()
-    (claude / "config.md").write_text("interno", encoding="utf-8")
+    # Pasta oculta qualquer (config local de ferramenta) também fica de fora.
+    oculta = tmp_path / ".config-local"
+    oculta.mkdir()
+    (oculta / "config.md").write_text("interno", encoding="utf-8")
 
     encontrados = {p.name for p in iter_vault_notes(tmp_path)}
     assert encontrados == {"nota1.md", "nota2.md"}
@@ -76,7 +77,7 @@ def test_query_memory_registra_etapas_e_fontes(monkeypatch):
         def query(self, **kwargs):
             return {
                 "documents": [["trecho A", "trecho B"]],
-                "metadatas": [[{"source": "CLAUDE.md"}, {"source": "CLAUDE.md"}]],
+                "metadatas": [[{"source": "GUIA_DO_PROJETO.md"}, {"source": "GUIA_DO_PROJETO.md"}]],
             }
 
     monkeypatch.setattr(memory, "_get_collection", lambda: FakeCollection())
@@ -90,7 +91,7 @@ def test_query_memory_registra_etapas_e_fontes(monkeypatch):
     assert len(out) == 2
     assert {"rag_embed", "rag_search"} <= set(turn.steps)
     assert turn.meta["chunks"] == 2
-    assert turn.meta["sources"] == ["CLAUDE.md"]  # sem repetição
+    assert turn.meta["sources"] == ["GUIA_DO_PROJETO.md"]  # sem repetição
 
 
 def test_merge_overlap_corta_sufixo_repetido():

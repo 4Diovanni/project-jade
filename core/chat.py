@@ -3,7 +3,7 @@
 Fluxo de cada mensagem:
 1. **Humor**: o tom da mensagem ajusta o humor da Jade (`core.mood`).
 2. **Tools**: se alguma tool aceita (ex.: "abra a calculadora"), ela age.
-3. **Modelo**: RAG do Obsidian + escolha Qwen3 (local) vs Claude (nuvem).
+3. **Modelo**: RAG do Obsidian + escolha Qwen3 (local) vs modelo de nuvem.
 
 O system prompt é montado a cada turno a partir da **persona**, do **humor** e do
 **perfil do usuário** (`core.persona`). Ao encerrar/limpar a conversa, a Jade
@@ -36,7 +36,7 @@ _CONTEXT_TEMPLATE = (
 def _content_to_text(content: str | list) -> str:
     """Normaliza `BaseMessage.content` para texto puro.
 
-    Normalmente é só uma string, mas alguns providers (ex.: Claude) podem
+    Normalmente é só uma string, mas alguns providers de nuvem podem
     devolver blocos estruturados em vez de string simples — extrai só os
     blocos de texto, ignorando os demais (ex.: uso de tool)."""
     if isinstance(content, str):
@@ -80,14 +80,14 @@ class ChatSession:
     ) -> None:
         self._local_llm = get_llm()  # provider padrão (Ollama / Qwen3)
         self._grounded_llm = None  # mesmo modelo, temperatura baixa — criado sob demanda
-        self._cloud_llm = None  # Claude — criado sob demanda
+        self._cloud_llm = None  # modelo de nuvem — criado sob demanda
         self._use_rag = use_rag
         self._use_tools = use_tools
         self._use_router = use_router
         self._history: list = []  # só turnos; o system prompt é montado a cada envio
         enabled = settings.JOURNAL_ENABLED if use_journal is None else use_journal
         self._journal: ConversationJournal | None = ConversationJournal() if enabled else None
-        #: qual cérebro respondeu o último turno: "tool" | "local" | "claude"
+        #: qual cérebro respondeu o último turno: "tool" | "local" | "cloud"
         self.last_model: str | None = None
         # Sincroniza o vault (arquivos novos/alterados) em background, desde a
         # criação da sessão — não só antes da 1ª busca do RAG. Quando a sessão
@@ -128,8 +128,8 @@ class ChatSession:
         if r == "cloud":
             llm = self._try_cloud_llm()
             if llm is not None:
-                self.last_model = "claude"
-                note(route="cloud")  # métricas usam "cloud"; last_model, "claude"
+                self.last_model = "cloud"
+                note(route="cloud")
                 return llm
         self.last_model = "local"
         note(route="local")

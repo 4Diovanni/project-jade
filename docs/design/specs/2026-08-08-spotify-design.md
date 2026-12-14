@@ -10,7 +10,7 @@ separado e posterior, com spec próprio)
 
 A Fase 4 já deu à Jade controle do sistema operacional
 (`tools/system_tool.py`: abrir apps, volume, busca web). O próximo item da
-lista ("Falta: Spotify e e-mail", ver `CLAUDE.md`) é dar a ela acesso à
+lista ("Falta: Spotify e e-mail", ver `GUIA_DO_PROJETO.md`) é dar a ela acesso à
 biblioteca musical do usuário — puxar as músicas curtidas e as playlists,
 deixar o usuário navegar isso numa aba própria do frontend, e permitir pedir
 "toca `<nome>`" por voz/texto.
@@ -79,7 +79,7 @@ o primeiro a de fato abrir um banco ali.
 - **Múltiplos usuários / múltiplas contas Spotify.** A Jade é um assistente
   de uma pessoa só (mesma premissa do resto do projeto) — um único token, uma
   única conta linkada por vez.
-- **E-mail.** É o outro item pendente da Fase 4 no `CLAUDE.md`, mas não faz
+- **E-mail.** É o outro item pendente da Fase 4 no `GUIA_DO_PROJETO.md`, mas não faz
   parte desta rodada.
 
 ## Arquitetura
@@ -341,7 +341,7 @@ tool.accepts() → kind="sync"
 - Validação manual com conta real (login, sync, tocar, pesquisar) registrada
   no PR antes do merge.
 - Este spec e o plano de implementação, commitados em
-  `docs/superpowers/`.
+  `docs/design/`.
 
 ## Riscos
 

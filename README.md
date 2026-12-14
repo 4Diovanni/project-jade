@@ -38,7 +38,7 @@ project-jade/
 - [x] **Fase 2 — Conexão com o Passado:** ChromaDB + leitura do Obsidian (RAG).
 - [x] **Fase 3 (voz) — Os Sentidos:** STT local (faster-whisper) + TTS (edge-tts). *WhatsApp adiado p/ fase futura.*
 - [ ] **Fase 4 — As Mãos:** controle do SO (abrir apps, volume, busca web) ✅ · Spotify ✅ · e-mail (próximo).
-- [x] **Roteador dual-model:** Claude (nuvem) para o complexo/informativo · Qwen3 (local) para o comum/pessoal.
+- [x] **Roteador dual-model:** modelo de nuvem para o complexo/informativo · Qwen3 (local) para o comum/pessoal.
 
 Detalhes completos em [`projeto_jade_arquitetura.md`](./projeto_jade_arquitetura.md).
 
@@ -59,7 +59,7 @@ copy .env.example .env      # e preencha suas chaves / caminho do vault
 #   https://ollama.com/download
 #   ollama pull qwen3:8b             # LLM de conversa (tool-calling nativo)
 #   ollama pull nomic-embed-text     # embeddings do RAG (Fase 2)
-# (ou troque JADE_LLM_PROVIDER=openai/anthropic e ponha a chave no .env)
+# (ou troque JADE_LLM_PROVIDER=openai/anthropic e ponha a chave e JADE_CLOUD_MODEL no .env)
 
 python main.py index        # indexa suas notas do Obsidian no ChromaDB (RAG)
 python main.py chat         # chat no terminal, com RAG das suas anotações
@@ -100,8 +100,5 @@ Toda tarefa — **Correção**, **Melhoria** ou **Nova função** — começa po
 **Issue** e entra na `main` por **Pull Request**, com `Closes #<n>` no corpo.
 Nada de commit direto na `main`. O fluxo completo está em
 [`AGENTS.md`](./AGENTS.md) (resumo para agentes de IA) e em
-[`CLAUDE.md`](./CLAUDE.md) (guia canônico do projeto).
+[`GUIA_DO_PROJETO.md`](./GUIA_DO_PROJETO.md) (guia canônico do projeto).
 
----
-
-*Construído com auxílio de skills do Claude Code (ver `.claude/skills/`).*

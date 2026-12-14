@@ -47,16 +47,18 @@ def test_nome_da_tool_e_conferido():
 
 
 def test_sources_include_exige_todas_as_fontes():
-    caso = _caso({"sources_include": ["CLAUDE.md", "README.md"]})
-    status, falhas = evaluate(caso, _turno({"sources": ["CLAUDE.md"]}), mood_before=0)
+    caso = _caso({"sources_include": ["GUIA_DO_PROJETO.md", "README.md"]})
+    status, falhas = evaluate(caso, _turno({"sources": ["GUIA_DO_PROJETO.md"]}), mood_before=0)
     assert status == "falhou"
     assert falhas[0].dimension == "sources_include"
     assert "README.md" in falhas[0].message
 
 
 def test_sources_include_passa_quando_todas_presentes():
-    caso = _caso({"sources_include": ["CLAUDE.md"]})
-    status, _ = evaluate(caso, _turno({"sources": ["outra.md", "CLAUDE.md"]}), mood_before=0)
+    caso = _caso({"sources_include": ["GUIA_DO_PROJETO.md"]})
+    status, _ = evaluate(
+        caso, _turno({"sources": ["outra.md", "GUIA_DO_PROJETO.md"]}), mood_before=0
+    )
     assert status == "ok"
 
 
@@ -176,7 +178,7 @@ def test_recall_at_k_ignora_falha_de_rota_no_mesmo_caso():
             "mem",
             "memoria",
             "falhou",
-            expect={"route": "local", "sources_include": ["CLAUDE.md"]},
+            expect={"route": "local", "sources_include": ["GUIA_DO_PROJETO.md"]},
             falhas=["route"],
         )
     ]

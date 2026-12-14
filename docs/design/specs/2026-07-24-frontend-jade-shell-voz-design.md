@@ -13,7 +13,7 @@ de um assistente com "presença" visual (referência: J.A.R.V.I.S. do Homem de
 Ferro), com voz em primeiro lugar.
 
 A API atual já expõe o suficiente para o chat e a voz:
-- `POST /chat {message}` → `{reply, model}` (model = `llama3` | `claude` | `tool`).
+- `POST /chat {message}` → `{reply, model}` (model = `llama3` | `cloud` | `tool`).
 - `POST /reset`, `POST /index`, `POST /search`.
 - `POST /voice/transcribe`, `POST /voice/tts`, `POST /voice/chat`, `GET /voice/audio/{name}`.
 
@@ -30,7 +30,7 @@ subsistemas independentes. Cada um terá seu próprio spec → plano → impleme
 |---|---|---|---|
 | **1** | **Shell do frontend + voz** | Layout JARVIS (chat + orb reativo), push-to-talk com TTS automático, lista de conversas em leitura. | **Este spec** |
 | 2 | Backend multi-thread | Criar/listar/abrir/**retomar** conversas com replay real dos turnos. | Futuro |
-| 3 | Daemon de wake-word | Serviço Python local ouvindo o mic; ao ouvir "Jade", foca/ativa a janela. | **Implementado**, incluindo integração com o orb (`python main.py listen` para uso standalone, ou escuta embutida na API com `JADE_WAKEWORD_ENABLED=true` — os eventos chegam à UI via `/ws/chat` e o orb reage a `listening`/`thinking`/`speaking`; ver `docs/superpowers/specs/2026-08-09-wakeword-precisao-voz-design.md`). Só o foco de janela ficou fora de escopo. |
+| 3 | Daemon de wake-word | Serviço Python local ouvindo o mic; ao ouvir "Jade", foca/ativa a janela. | **Implementado**, incluindo integração com o orb (`python main.py listen` para uso standalone, ou escuta embutida na API com `JADE_WAKEWORD_ENABLED=true` — os eventos chegam à UI via `/ws/chat` e o orb reage a `listening`/`thinking`/`speaking`; ver `docs/design/specs/2026-08-09-wakeword-precisao-voz-design.md`). Só o foco de janela ficou fora de escopo. |
 
 Ordem de construção: 1 → 2 → 3. O #1 coloca a experiência na tela cedo e
 de-risca voz + visualizador. O `orb.js` já nasce com um gancho de estado externo
@@ -120,7 +120,7 @@ Grid CSS de 3 zonas (proporções ajustáveis):
 │  THREADS  │           CHAT             │   JADE (orb)    │
 │  (~18%)   │          (~52%)            │     (~30%)      │
 │ + Novo    │  balões (você / Jade)      │      ( ● )      │
-│ • hoje    │  [badge: claude/llama/tool]│   status:       │
+│ • hoje    │  [badge: nuvem/llama/tool] │   status:       │
 │ • RPG…    │  ──────────────────────    │   "ouvindo…"    │
 │ • ontem   │  [ campo ]   [🎤]  [enviar] │   [🔊/mudo]     │
 └───────────┴────────────────────────────┴─────────────────┘

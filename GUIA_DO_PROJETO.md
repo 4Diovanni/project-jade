@@ -1,4 +1,4 @@
-# CLAUDE.md — Guia do projeto para o Claude Code
+# GUIA_DO_PROJETO.md — Guia do projeto
 
 Contexto que todo agente deve carregar ao trabalhar no **Project Jade**.
 
@@ -16,7 +16,7 @@ Obsidian. Documento-fonte da arquitetura: `projeto_jade_arquitetura.md`.
 - **Meta futura:** "pensamento próprio" — emular tom/ideias do usuário a partir
   das conversas acumuladas.
 - **Roteamento dual-model (futuro):** modelo local p/ ações comuns/rastreáveis
-  (ex.: renomear pasta); Claude (nuvem) p/ complexo/informativo (ex.: receita).
+  (ex.: renomear pasta); modelo de nuvem p/ complexo/informativo (ex.: receita).
 
 ## Stack
 - **Backend:** Python 3.11+ · FastAPI · LangChain
@@ -48,10 +48,10 @@ Obsidian. Documento-fonte da arquitetura: `projeto_jade_arquitetura.md`.
   repo, para ela conhecer os próprios docs); `JADE_NOTES_DIR=obsidian_notes` é
   onde ela **escreve** (conversas, humor, perfil, áudios). São separados porque
   `obsidian_notes/` é gitignorado — escrever na raiz jogaria conversas pessoais
-  dentro do git. Ao indexar, ignore `settings.VAULT_IGNORE` (.obsidian, .claude,
-  database, pastas de código, `docs/`, caches...).
+  dentro do git. Ao indexar, ignore `settings.VAULT_IGNORE` (.obsidian, .agents,
+  pastas ocultas, database, pastas de código, `docs/`, caches...).
 
-## Skills disponíveis (`.claude/skills/`)
+## Skills disponíveis (`.agents/skills/`)
 - **add-jade-tool** — scaffold de uma nova tool + registro no roteador.
 - **sync-obsidian-rag** — (re)indexar o vault no ChromaDB para o RAG.
 
@@ -63,7 +63,7 @@ Pipeline em `.github/workflows/` + `.pre-commit-config.yaml`. Rode localmente:
 - `pytest` — testes de fumaça (não dependem do LLM/Ollama).
 - `python main.py bench` — benchmark de desempenho e qualidade das decisões
   (exige Ollama; **não** roda no CI). Escreve `bench/reports/`, com delta contra
-  a execução anterior. Ver `docs/superpowers/specs/2026-08-03-regua-performance-jade-design.md`.
+  a execução anterior. Ver `docs/design/specs/2026-08-03-regua-performance-jade-design.md`.
 
 Para swallow de exceção use `contextlib.suppress` (Bandit rejeita try/except/pass).
 Segredos só no `.env`. CI: `ci.yml` (lint+test), `security.yml` (bandit/pip-audit/gitleaks), `codeql.yml`.
@@ -94,7 +94,7 @@ Segredos só no `.env`. CI: `ci.yml` (lint+test), `security.yml` (bandit/pip-aud
   custom treinado à parte — não existe "ok jade" pronto (openWakeWord só tem
   modelos em inglês). Ver `docs/wakeword_treino.md` (passo a passo + aviso
   sobre o gerador de dados sintéticos ser só em inglês) e
-  `docs/superpowers/specs/2026-08-09-wakeword-precisao-voz-design.md`.
+  `docs/design/specs/2026-08-09-wakeword-precisao-voz-design.md`.
   Endpointing por energia (RMS) em vez de `webrtcvad`: a lib exige compilar
   extensão C e falha sem Visual C++ Build Tools no Windows. Dois modos: como
   processo próprio (`python main.py listen`, sessão de chat independente,
@@ -123,12 +123,11 @@ Segredos só no `.env`. CI: `ci.yml` (lint+test), `security.yml` (bandit/pip-aud
   `interfaces/api.py`; aba própria no frontend (`interfaces/frontend/spotify.js`).
 
 - **Roteador dual-model** (`core/model_router.py`): `ChatSession` decide entre
-  **Qwen3 (local)** e **Claude (nuvem)** por turno. Heurística determinística:
+  **Qwen3 (local)** e o **modelo de nuvem** por turno. Heurística determinística:
   dados pessoais/RAG e conversa comum → local (privacidade); perguntas
-  informativas/complexas → Claude. Só escala se houver `ANTHROPIC_API_KEY`
-  (senão fica 100% local). Model default `claude-opus-4-8` (via `langchain-anthropic`;
-  **não** passar `temperature` — Opus 4.8 dá 400). `ANTHROPIC_API_KEY` vem do
-  console.anthropic.com, ≠ assinatura Claude Pro.
+  informativas/complexas → nuvem. Só escala se `JADE_CLOUD_PROVIDER`
+  (`anthropic` | `openai` | `gemini`), a chave do provider e `JADE_CLOUD_MODEL`
+  estiverem no `.env` — não há modelo padrão no código; sem isso fica 100% local.
 
 - **Personalidade & memória viva:** a Jade é uma **IA feminina** com caráter e
   emoções (`core/persona.py`). `core/mood.py` = humor persistente por heurística

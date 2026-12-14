@@ -11,7 +11,7 @@ vetores e guardadas no ChromaDB. Esta skill cobre indexar e consultar.
 ## Contexto importante
 - O **vault é a raiz do repositório** (`OBSIDIAN_VAULT_PATH=.` no `.env`).
 - Por isso, **nunca indexe tudo**: pule `settings.VAULT_IGNORE`
-  (`.obsidian`, `.claude`, `database`, código-fonte, `__pycache__`...).
+  (`.obsidian`, `.agents`, pastas ocultas, `database`, código-fonte, `__pycache__`...).
   A função `core.memory.iter_vault_notes()` já aplica esse filtro — sempre
   itere as notas por ela.
 - Caminhos e chaves vêm de `core.config.settings`, não de `os.getenv`.

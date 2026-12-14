@@ -1,6 +1,5 @@
 # Spotify — Link de Conta, Cache Local e Tocar/Pesquisar — Plano de Implementação
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Dar à Jade acesso à biblioteca musical do usuário no Spotify — login OAuth, cache local (SQLite) de faixas para tocar por nome sem round-trip de rede, busca explícita na Web API, reprodução via Spotify Connect, e uma aba própria no frontend para navegar a biblioteca.
 
@@ -10,8 +9,8 @@
 
 ## Global Constraints
 
-- **Spec-fonte:** `docs/superpowers/specs/2026-08-08-spotify-design.md` — toda tarefa abaixo implementa uma seção dela; não inventar comportamento fora do que está lá.
-- **Config sempre via `core.config.settings`** — nunca `os.getenv` espalhado (regra do `CLAUDE.md`).
+- **Spec-fonte:** `docs/design/specs/2026-08-08-spotify-design.md` — toda tarefa abaixo implementa uma seção dela; não inventar comportamento fora do que está lá.
+- **Config sempre via `core.config.settings`** — nunca `os.getenv` espalhado (regra do `GUIA_DO_PROJETO.md`).
 - **Segredos só no `.env`** (gitignorado). `database/spotify_token.json` (token OAuth) também nunca vai pro git.
 - **Sem dependência nova além de `spotipy`** — já reservada e comentada em `requirements.txt` ("Fase 3+/4: Mãos"). Nenhum pacote de frontend/build novo (o projeto já roda `node --test` sem npm/bundler).
 - **Tipos do `_parse`** (`tools/spotify_tool.py`): `tuple[str | None, str | None]`, com o primeiro elemento em `{"play", "search", "sync", None}` — mesma convenção de `tools/system_tool.py::_parse`.
@@ -1146,7 +1145,7 @@ Colisão real com tools/system_tool.py: "pesquisa"/"procura"/"busca" também
 disparam a busca web do SystemControlTool. Resolvida em duas partes: esta
 tool é registrada ANTES de SystemControlTool em tools/registry.py, e
 accepts() só aceita busca/sync se a mensagem citar "spotify" ou
-"música(s)" — ver docs/superpowers/specs/2026-08-08-spotify-design.md.
+"música(s)" — ver docs/design/specs/2026-08-08-spotify-design.md.
 
 O parsing (`_parse`) é uma função pura e testável; a execução (`_run_*`)
 fica separada e delega pra core.spotify."""

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { modelBadge } from "../lib/format.js";
 
 test("mapeia os modelos conhecidos", () => {
-  assert.equal(modelBadge("claude"), "☁️ Claude");
+  assert.equal(modelBadge("cloud"), "☁ nuvem");
   assert.equal(modelBadge("local"), "local");
   assert.equal(modelBadge("tool"), "ação");
 });

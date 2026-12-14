@@ -89,14 +89,14 @@ class Settings:
     # Distância máxima (Chroma, espaço cosine — ver `_get_collection()`) para um
     # trecho contar como contexto relevante. Acima disso, é descartado.
     # Calibrado em bench/cases/papo.yaml (context: none) vs bench/cases/memoria.yaml
-    # (sources_include) — ver docs/superpowers/specs/2026-08-05-qualidade-rag-roteador-design.md.
+    # (sources_include) — ver docs/design/specs/2026-08-05-qualidade-rag-roteador-design.md.
     RAG_MAX_DISTANCE: float = float(os.getenv("RAG_MAX_DISTANCE", "0.32"))
 
     # ── Voz (Fase 3) ──
     # STT local (faster-whisper): tiny|base|small|medium|large-v3
     # "small" troca um pouco de velocidade por acurácia bem maior que "base" —
     # calibrado depois de erros como "toque" no lugar de "toca" e "ja de" no
-    # lugar de "Jade" (ver docs/superpowers/specs/2026-08-09-wakeword-precisao-voz-design.md).
+    # lugar de "Jade" (ver docs/design/specs/2026-08-09-wakeword-precisao-voz-design.md).
     WHISPER_MODEL: str = os.getenv("JADE_WHISPER_MODEL", "small")
     WHISPER_LANGUAGE: str = os.getenv("JADE_WHISPER_LANGUAGE", "pt")
     # Viés de vocabulário do Whisper: nomes próprios/termos que ele tende a
@@ -120,7 +120,7 @@ class Settings:
     # ── Wake-word "Ok Jade" (python main.py listen) ──
     # Desligado por padrão: exige um modelo openWakeWord custom treinado à
     # parte (não existe "ok jade" pronto) — ver docs/wakeword_treino.md.
-    WAKEWORD_ENABLED: bool = os.getenv("JADE_WAKEWORD_ENABLED", "true").strip().lower() == "true"
+    WAKEWORD_ENABLED: bool = os.getenv("JADE_WAKEWORD_ENABLED", "false").strip().lower() == "true"
     WAKEWORD_MODEL_PATH: str = os.getenv("JADE_WAKEWORD_MODEL_PATH", "")
     # Score mínimo (0-1) do openWakeWord para considerar "ok jade" detectado.
     WAKEWORD_THRESHOLD: float = float(os.getenv("JADE_WAKEWORD_THRESHOLD", "0.15"))
@@ -139,12 +139,14 @@ class Settings:
         os.getenv("JADE_SYSTEM_TOOL_ENABLED", "true").strip().lower() != "false"
     )
 
-    # ── Roteador dual-model (Qwen3 local + Claude na nuvem) ──
-    # Provider "nuvem" para perguntas complexas/informativas.
-    CLOUD_PROVIDER: str = os.getenv("JADE_CLOUD_PROVIDER", "anthropic")
-    # Modelo do Claude. Precisa de ANTHROPIC_API_KEY (≠ assinatura Claude Pro).
-    ANTHROPIC_MODEL: str = os.getenv("ANTHROPIC_MODEL", "claude-opus-4-8")
-    # Liga o roteamento; só escala para a nuvem se houver chave (senão fica local).
+    # ── Roteador dual-model (modelo local + nuvem) ──
+    # Provider "nuvem" para perguntas complexas/informativas: anthropic | openai |
+    # gemini. Vazio = roteamento desligado, tudo fica no modelo local.
+    CLOUD_PROVIDER: str = os.getenv("JADE_CLOUD_PROVIDER", "").strip().lower()
+    # Nome do modelo no provider escolhido — sem valor padrão: você escolhe no .env.
+    CLOUD_MODEL: str = os.getenv("JADE_CLOUD_MODEL", "").strip()
+    # Liga o roteamento; só escala para a nuvem se provider, chave e modelo
+    # estiverem configurados (senão fica local).
     ROUTER_ENABLED: bool = os.getenv("JADE_ROUTER_ENABLED", "true").strip().lower() != "false"
 
     # ── Personalidade & memória viva ──
@@ -188,7 +190,7 @@ class Settings:
     VAULT_IGNORE: set[str] = {
         # Infra do Obsidian / do agente
         ".obsidian",
-        ".claude",
+        ".agents",
         ".github",
         # Controle de versão e ambientes
         ".git",
@@ -218,7 +220,7 @@ class Settings:
         "bench",
         # Planos e specs de implementação (artefatos de processo). São longos e
         # sozinhos chegaram a 31% do índice, competindo com o resto. A Jade
-        # conhece o projeto por README/CLAUDE/arquitetura, que ficam na raiz.
+        # conhece o projeto por README/GUIA_DO_PROJETO/arquitetura, que ficam na raiz.
         # Tire daqui se quiser que ela leia o histórico de implementação.
         "docs",
         # Manifestos de dependência: texto sem valor semântico para a Jade

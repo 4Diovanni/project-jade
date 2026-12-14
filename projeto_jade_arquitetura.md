@@ -169,17 +169,17 @@ ao usuário dono dela (`JADE_USER_NAME`, ex.: Giovanni). Implementado:
 Meta de longo prazo: a partir do corpus acumulado, **imitar ideias, tom e
 preferências** do usuário — aproximando-se de sentimentos/ideias baseados nele.
 
-### C. Roteamento dual-model (Claude + Qwen3) — ✅ implementado
+### C. Roteamento dual-model (local + nuvem) — ✅ implementado
 Dois "modos de IA" com um **roteador** (`core/model_router.py`) que escolhe o
 modelo por tipo de tarefa:
 - **Qwen3:8b (local):** ações comuns, rápidas e rastreáveis pela memória/PC —
   ex.: renomear uma pasta, comandos simples, coisas já presentes no vault.
   Tool-calling nativo e PT-BR sólido; substituiu o `llama3` original do plano.
-- **Claude (nuvem):** raciocínio mais complexo e informativo — ex.: "como
+- **Modelo de nuvem:** raciocínio mais complexo e informativo — ex.: "como
   preparar tal receita", análises que exigem conhecimento amplo.
 - Objetivo: privacidade e custo baixos por padrão (local), recorrendo à nuvem só
-  quando agrega. *(Nota técnica: assinatura Claude Pro ≠ API da Anthropic — a
-  chave vem do console.anthropic.com.)*
+  quando agrega. O provider e o modelo de nuvem são escolhidos no `.env`
+  (`JADE_CLOUD_PROVIDER`, `JADE_CLOUD_MODEL` + a chave do provider).
 
 ### D. Spotify & controle do sistema — ✅ implementado (Fase 4)
 - **Spotify** (`core/spotify.py`, `tools/spotify_tool.py`): OAuth2 com `state`

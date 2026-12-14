@@ -1,9 +1,9 @@
 # AGENTS.md — Regras para agentes de IA no Project Jade
 
-Este arquivo existe para que **qualquer agente, de qualquer modelo** (Claude,
-GPT, Gemini, Copilot, Cursor, Codex…) siga o mesmo padrão de trabalho.
+Este arquivo existe para que **qualquer agente, de qualquer modelo** (GPT,
+Gemini, Copilot, Cursor, Codex…) siga o mesmo padrão de trabalho.
 
-> **Leia `CLAUDE.md` por completo antes de qualquer alteração.** Ele é o guia
+> **Leia `GUIA_DO_PROJETO.md` por completo antes de qualquer alteração.** Ele é o guia
 > canônico do projeto: arquitetura, stack, mapa do repositório, convenções de
 > código e pipeline de qualidade. Este arquivo apenas destaca o que é
 > inegociável.
@@ -23,7 +23,7 @@ na `main`.**
    `docs/<slug>`.
 3. **Commits** em PT-BR, Conventional Commits (`feat:`, `fix:`, `docs:`,
    `refactor:`, `chore:`).
-4. **Rode o pipeline local** (ver *Qualidade & Segurança* no `CLAUDE.md`):
+4. **Rode o pipeline local** (ver *Qualidade & Segurança* no `GUIA_DO_PROJETO.md`):
    `ruff check . && ruff format .` · `bandit -c pyproject.toml -r core tools interfaces bench main.py` ·
    `pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-311` · `pytest`.
 5. **Abra o PR** com `Closes #<n>` na primeira linha do corpo, seguindo

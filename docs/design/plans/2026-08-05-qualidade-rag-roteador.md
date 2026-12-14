@@ -1,6 +1,5 @@
 # Qualidade — limiar do RAG, roteador dual-model e dedup de contexto — Plano de Implementação
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Fazer `core/memory.py::query_memory()` filtrar contexto por distância e fundir chunks adjacentes que se sobrepõem, para que `has_context` volte a ser um sinal real — o que destrava, sem tocar em código de roteamento, a rota `cloud` do roteador dual-model.
 
@@ -8,11 +7,11 @@
 
 **Tech Stack:** Python 3.11+, ChromaDB (distâncias via `collection.query`), pytest com mocks (sem Ollama nos testes automatizados).
 
-**Spec:** `docs/superpowers/specs/2026-08-05-qualidade-rag-roteador-design.md`
+**Spec:** `docs/design/specs/2026-08-05-qualidade-rag-roteador-design.md`
 
 ## Global Constraints
 
-- **Identificadores de código em inglês; comentários e docstrings em PT-BR.** Convenção do projeto (`CLAUDE.md`).
+- **Identificadores de código em inglês; comentários e docstrings em PT-BR.** Convenção do projeto (`GUIA_DO_PROJETO.md`).
 - **Configuração sempre via `core.config.settings`** — nunca `os.getenv` espalhado.
 - **Swallow de exceção usa `contextlib.suppress`** — o Bandit rejeita `try/except/pass`.
 - **Zero mudança de código em `core/model_router.py` e `core/chat.py`.** O roteador já decide certo; se alguma task deste plano achar necessário editar esses arquivos, o desenho está errado — pare e reavalie contra o spec.
@@ -307,7 +306,7 @@ Depois da linha 80 (`RAG_TOP_K: int = int(os.getenv("RAG_TOP_K", "6"))`):
     # Distância máxima (Chroma, espaço cosine — ver `_get_collection()`) para um
     # trecho contar como contexto relevante. Acima disso, é descartado. Valor
     # PROVISÓRIO: calibrado com dados reais na Task 5 deste plano (ver
-    # docs/superpowers/specs/2026-08-05-qualidade-rag-roteador-design.md).
+    # docs/design/specs/2026-08-05-qualidade-rag-roteador-design.md).
     RAG_MAX_DISTANCE: float = float(os.getenv("RAG_MAX_DISTANCE", "1.0"))
 ```
 
@@ -464,7 +463,7 @@ def test_send_sem_contexto_do_rag_alcanca_a_nuvem(monkeypatch):
     out = sess.send("me explique o que é fotossíntese")
 
     assert out == "resposta do modelo"
-    assert sess.last_model == "claude"
+    assert sess.last_model == "cloud"
 
 
 def test_send_com_contexto_do_rag_fica_local_mesmo_informativa(monkeypatch):
@@ -571,7 +570,7 @@ Em `core/config.py`, trocar o `"1.0"` provisório pelo número escolhido e remov
     # Distância máxima (Chroma, espaço cosine — ver `_get_collection()`) para um
     # trecho contar como contexto relevante. Acima disso, é descartado.
     # Calibrado em bench/cases/papo.yaml (context: none) vs bench/cases/memoria.yaml
-    # (sources_include) — ver docs/superpowers/specs/2026-08-05-qualidade-rag-roteador-design.md.
+    # (sources_include) — ver docs/design/specs/2026-08-05-qualidade-rag-roteador-design.md.
     RAG_MAX_DISTANCE: float = float(os.getenv("RAG_MAX_DISTANCE", "<VALOR_CALIBRADO>"))
 ```
 

@@ -5,8 +5,8 @@ usa [openWakeWord](https://github.com/dscripka/openWakeWord). A biblioteca só
 vem com modelos prontos em **inglês** ("alexa", "hey jarvis"...) — não existe
 "ok jade" pronto. Este passo a passo é **manual e externo** ao repositório:
 roda num notebook Google Colab (GPU grátis), gera o arquivo `.onnx` do modelo
-e você só precisa apontar o `.env` pra ele. Não é algo que o Claude Code
-consiga fazer sozinho dentro deste projeto (precisa de GPU e baixa alguns GB
+e você só precisa apontar o `.env` pra ele. Não é algo que dê para
+fazer sozinho dentro deste projeto (precisa de GPU e baixa alguns GB
 de datasets de treino).
 
 ## ⚠️ Aviso importante: o gerador de dados é só em inglês
