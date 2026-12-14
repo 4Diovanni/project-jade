@@ -6,6 +6,7 @@ Toda a aplicação deve importar `settings` daqui, nunca chamar os.getenv solto.
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -25,6 +26,27 @@ def _resolve_path(value: str, default: Path) -> Path:
     if not path.is_absolute():
         path = BASE_DIR / path
     return path.resolve()
+
+
+def _default_desktop_dir() -> Path:
+    """Resolve a Área de Trabalho real do usuário.
+
+    No Windows, não usa `Path.home() / "Desktop"` direto porque a pasta pode
+    estar redirecionada (ex.: para dentro do OneDrive) — o valor correto vem do
+    registro (User Shell Folders), que já resolve esse redirecionamento e
+    variáveis de ambiente no caminho."""
+    if sys.platform == "win32":
+        import contextlib
+        import winreg
+
+        with contextlib.suppress(OSError):
+            key = winreg.OpenKey(
+                winreg.HKEY_CURRENT_USER,
+                r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders",
+            )
+            raw, _ = winreg.QueryValueEx(key, "Desktop")
+            return Path(os.path.expandvars(raw))
+    return Path.home() / "Desktop"
 
 
 class Settings:
@@ -137,6 +159,16 @@ class Settings:
     # Liga/desliga o controle do sistema operacional (abrir apps, volume...).
     SYSTEM_TOOL_ENABLED: bool = (
         os.getenv("JADE_SYSTEM_TOOL_ENABLED", "true").strip().lower() != "false"
+    )
+    # Criação de arquivos .txt/.md por contexto (Issue #63). Desligada, a tool
+    # recusa tudo e a mensagem segue para o chat normal.
+    FILES_TOOL_ENABLED: bool = (
+        os.getenv("JADE_FILES_TOOL_ENABLED", "true").strip().lower() != "false"
+    )
+    # Onde os arquivos criados pela Jade são salvos. Padrão = Área de Trabalho
+    # real do usuário (ver `_default_desktop_dir`); configurável pelo .env.
+    FILES_TOOL_BASE_DIR: Path = _resolve_path(
+        os.getenv("JADE_FILES_BASE_DIR", ""), _default_desktop_dir()
     )
 
     # ── Roteador dual-model (modelo local + nuvem) ──
