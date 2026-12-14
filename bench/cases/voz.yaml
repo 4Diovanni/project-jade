@@ -1,0 +1,49 @@
+# Voz — frases curtas faladas, medidas no caminho completo:
+#   áudio → STT (Whisper) → Jade (tool ou LLM) → TTS.
+# Roda só com `python main.py bench --voice` (o bench de texto pula esta
+# categoria). O áudio de cada frase é gerado pelo próprio edge-tts, com uma voz
+# diferente da voz da Jade, e fica fora do git (bench/audio/).
+# As tools rodam SIMULADAS: a decisão de rota é real, mas nada abre, toca ou
+# grava de verdade.
+
+# ── Comandos (tools) ──
+- id: voz-toca-coldplay
+  message: "toca Coldplay"
+  expect: { route: tool, tool: spotify }
+
+- id: voz-pesquisa-spotify
+  message: "pesquisa Anitta no Spotify"
+  expect: { route: tool, tool: spotify }
+
+- id: voz-calculadora
+  message: "abre a calculadora"
+  expect: { route: tool, tool: system_control }
+
+- id: voz-bloco-de-notas
+  message: "abre o bloco de notas"
+  expect: { route: tool, tool: system_control }
+
+- id: voz-aumenta-volume
+  message: "aumenta o volume"
+  expect: { route: tool, tool: system_control }
+
+- id: voz-abaixa-volume
+  message: "abaixa o volume"
+  expect: { route: tool, tool: system_control }
+
+- id: voz-cria-arquivo
+  message: "cria um arquivo txt chamado lista"
+  expect: { route: tool, tool: file_create }
+
+# ── Conversa (modelo local) ──
+- id: voz-oi-jade
+  message: "oi Jade, tudo bem?"
+  expect: { route: local }
+
+- id: voz-bom-dia
+  message: "bom dia, Jade"
+  expect: { route: local }
+
+- id: voz-curiosidade
+  message: "me conta uma curiosidade sobre o espaço"
+  expect: { route: local }

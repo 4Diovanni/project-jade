@@ -32,7 +32,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from bench.aggregate import Result, evaluate, summarize
-from bench.cases import Case, CaseError, load_cases
+from bench.cases import VOICE_CATEGORY, Case, CaseError, load_cases
 from bench.report import write
 from core.chat import ChatSession
 from core.config import settings
@@ -179,7 +179,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repeat", type=int, default=1, help="repetições por caso (default: 1)")
     parser.add_argument("--cases", default=str(_CASES_DIR), help="arquivo .yaml ou pasta de casos")
     parser.add_argument("--tag", default="", help="rótulo no nome do relatório")
+    parser.add_argument(
+        "--voice",
+        action="store_true",
+        help="mede o caminho de voz (STT → Jade → TTS) com os casos de bench/cases/voz.yaml",
+    )
     args = parser.parse_args(argv)
+
+    if args.voice:
+        from bench.voice import main as voice_main
+
+        return voice_main(repeat=args.repeat, tag=args.tag)
 
     try:
         health_check()
@@ -188,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     try:
-        cases = load_cases(args.cases)
+        cases = load_cases(args.cases, exclude=frozenset({VOICE_CATEGORY}))
     except CaseError as e:
         print(f"❌ Caso inválido: {e}")
         return 1

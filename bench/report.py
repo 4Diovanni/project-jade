@@ -164,8 +164,9 @@ def _stamp(tag: str) -> str:
     return f"{base}-{tag}" if tag else base
 
 
-def load_previous(reports_dir: str | Path) -> dict | None:
-    """Carrega o resumo da execução completa mais recente.
+def load_previous(reports_dir: str | Path, *, kind: str = "text") -> dict | None:
+    """Carrega o resumo da execução completa mais recente **do mesmo tipo**
+    (`kind`: "text" ou "voice"; relatórios antigos, sem o campo, são de texto).
 
     Relatórios marcados `partial` são **pulados**: eles cobrem uma população
     truncada (a execução foi interrompida no meio), e comparar contra eles
@@ -181,7 +182,11 @@ def load_previous(reports_dir: str | Path) -> dict | None:
             dados = json.loads(arquivo.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if isinstance(dados, dict) and not dados.get("partial"):
+        if (
+            isinstance(dados, dict)
+            and not dados.get("partial")
+            and dados.get("kind", "text") == kind
+        ):
             return dados
     return None
 
@@ -196,12 +201,12 @@ def write(
     """Grava o par .md + .json e devolve o caminho do .md."""
     pasta = Path(reports_dir)
     pasta.mkdir(parents=True, exist_ok=True)
-    anterior = load_previous(pasta)
+    anterior = load_previous(pasta, kind="text")
 
     nome = _stamp(tag)
     md = pasta / f"{nome}.md"
     md.write_text(render(summary, results, tag=tag, previous=anterior), encoding="utf-8")
     (pasta / f"{nome}.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps({**summary, "kind": "text"}, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return md

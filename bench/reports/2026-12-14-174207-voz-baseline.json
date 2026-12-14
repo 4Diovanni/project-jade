@@ -1,0 +1,894 @@
+{
+  "kind": "voice",
+  "total": 30,
+  "evaluated": 30,
+  "ok": 30,
+  "errored": 0,
+  "decision_accuracy": 1.0,
+  "stt_caused_failures": 0,
+  "reference_wrong": 0,
+  "wer_corpus": 0.15,
+  "wer_mean": 0.15833333333333333,
+  "latency": {
+    "speech_end_to_text": {
+      "p50": 1.9658541999997396,
+      "p95": 2.0359653000014077,
+      "n": 30
+    },
+    "stt_rtf": {
+      "p50": 0.8372073979595978,
+      "p95": 0.9650996951222623,
+      "n": 30
+    },
+    "llm_first_chunk": {
+      "p50": 0.008456499999738298,
+      "p95": 8.590207100001862,
+      "n": 30
+    },
+    "llm_first_sentence": {
+      "p50": 0.008534600001439685,
+      "p95": 8.798216900002444,
+      "n": 30
+    },
+    "reply_full": {
+      "p50": 0.008534600001439685,
+      "p95": 9.372925600000599,
+      "n": 30
+    },
+    "tts_first_sentence_first_bytes": {
+      "p50": 0.7561437000003934,
+      "p95": 4.594760899999528,
+      "n": 30
+    },
+    "tts_full_reply": {
+      "p50": 1.0998646000007284,
+      "p95": 22.241804099998262,
+      "n": 30
+    },
+    "speech_end_to_first_audio_current": {
+      "p50": 3.1020118999986153,
+      "p95": 33.635676399997465,
+      "n": 30
+    },
+    "speech_end_to_first_audio_streamed": {
+      "p50": 2.771092099999805,
+      "p95": 11.78704260000086,
+      "n": 30
+    }
+  },
+  "targets": {
+    "speech_end_to_text": {
+      "target": 1.0,
+      "p50": 1.9658541999997396,
+      "p95": 2.0359653000014077,
+      "ok": false
+    },
+    "speech_end_to_first_audio_current": {
+      "target": 2.5,
+      "p50": 3.1020118999986153,
+      "p95": 33.635676399997465,
+      "ok": false
+    },
+    "speech_end_to_first_audio_streamed": {
+      "target": 2.5,
+      "p50": 2.771092099999805,
+      "p95": 11.78704260000086,
+      "ok": false
+    }
+  },
+  "by_group": {
+    "comando": {
+      "n": 21,
+      "latency": {
+        "speech_end_to_text": {
+          "p50": 1.9657305000000633,
+          "p95": 2.0359653000014077,
+          "n": 21
+        },
+        "stt_rtf": {
+          "p50": 0.9015675561798328,
+          "p95": 0.9961336890250451,
+          "n": 21
+        },
+        "llm_first_chunk": {
+          "p50": 0.007744300000922522,
+          "p95": 0.009866000000329223,
+          "n": 21
+        },
+        "llm_first_sentence": {
+          "p50": 0.007886499999585794,
+          "p95": 0.009936300000845222,
+          "n": 21
+        },
+        "reply_full": {
+          "p50": 0.007886499999585794,
+          "p95": 0.009936300000845222,
+          "n": 21
+        },
+        "tts_first_sentence_first_bytes": {
+          "p50": 0.7433253999988665,
+          "p95": 0.836344100000133,
+          "n": 21
+        },
+        "tts_full_reply": {
+          "p50": 1.0633412999995926,
+          "p95": 1.1821859999981825,
+          "n": 21
+        },
+        "speech_end_to_first_audio_current": {
+          "p50": 3.0241089000046486,
+          "p95": 3.174377600000298,
+          "n": 21
+        },
+        "speech_end_to_first_audio_streamed": {
+          "p50": 2.7160311000006914,
+          "p95": 2.8492865999978676,
+          "n": 21
+        }
+      },
+      "targets": {
+        "speech_end_to_text": {
+          "target": 1.0,
+          "p50": 1.9657305000000633,
+          "p95": 2.0359653000014077,
+          "ok": false
+        },
+        "speech_end_to_first_audio_current": {
+          "target": 2.5,
+          "p50": 3.0241089000046486,
+          "p95": 3.174377600000298,
+          "ok": false
+        },
+        "speech_end_to_first_audio_streamed": {
+          "target": 2.5,
+          "p50": 2.7160311000006914,
+          "p95": 2.8492865999978676,
+          "ok": false
+        }
+      }
+    },
+    "conversa": {
+      "n": 9,
+      "latency": {
+        "speech_end_to_text": {
+          "p50": 1.9568308999987494,
+          "p95": 2.0607636000022467,
+          "n": 9
+        },
+        "stt_rtf": {
+          "p50": 0.8167901360556411,
+          "p95": 0.840316666666336,
+          "n": 9
+        },
+        "llm_first_chunk": {
+          "p50": 7.146350499999244,
+          "p95": 8.643559100000857,
+          "n": 9
+        },
+        "llm_first_sentence": {
+          "p50": 7.455966500001523,
+          "p95": 8.931691699999647,
+          "n": 9
+        },
+        "reply_full": {
+          "p50": 9.19068519999928,
+          "p95": 14.818190400001185,
+          "n": 9
+        },
+        "tts_first_sentence_first_bytes": {
+          "p50": 0.8081382000018493,
+          "p95": 5.676538499999879,
+          "n": 9
+        },
+        "tts_full_reply": {
+          "p50": 6.0026066999998875,
+          "p95": 35.74746330000198,
+          "n": 9
+        },
+        "speech_end_to_first_audio_current": {
+          "p50": 15.65809619999709,
+          "p95": 52.55971380000119,
+          "n": 9
+        },
+        "speech_end_to_first_audio_streamed": {
+          "p50": 10.546481200002745,
+          "p95": 13.96831419999944,
+          "n": 9
+        }
+      },
+      "targets": {
+        "speech_end_to_text": {
+          "target": 1.0,
+          "p50": 1.9568308999987494,
+          "p95": 2.0607636000022467,
+          "ok": false
+        },
+        "speech_end_to_first_audio_current": {
+          "target": 2.5,
+          "p50": 15.65809619999709,
+          "p95": 52.55971380000119,
+          "ok": false
+        },
+        "speech_end_to_first_audio_streamed": {
+          "target": 2.5,
+          "p50": 10.546481200002745,
+          "p95": 13.96831419999944,
+          "ok": false
+        }
+      }
+    }
+  },
+  "info": {
+    "whisper_model": "small",
+    "whisper_device": "cpu",
+    "whisper_compute": "int8",
+    "whisper_beam": 5,
+    "whisper_load_s": 12.182511099999829,
+    "llm_model": "qwen3:8b",
+    "tts_voice": "pt-BR-ThalitaMultilingualNeural",
+    "test_voice": "pt-BR-AntonioNeural",
+    "repeat": 3
+  },
+  "results": [
+    {
+      "case_id": "voz-toca-coldplay",
+      "status": "ok",
+      "group": "comando",
+      "reference": "toca Coldplay",
+      "transcript": "Toca Coldplay.",
+      "wer": 0.0,
+      "route": "tool",
+      "tool": "spotify",
+      "steps": {
+        "speech_end_to_text": 1.9851785999999265,
+        "stt_rtf": 1.0087071138210983,
+        "llm_first_chunk": 0.007249800000863615,
+        "llm_first_sentence": 0.007327400002395734,
+        "reply_full": 0.007327400002395734,
+        "tts_first_sentence_first_bytes": 0.7363411999976961,
+        "tts_full_reply": 1.0032573999997112,
+        "speech_end_to_first_audio_current": 2.9957634000020334,
+        "speech_end_to_first_audio_streamed": 2.7288472000000183
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-pesquisa-spotify",
+      "status": "ok",
+      "group": "comando",
+      "reference": "pesquisa Anitta no Spotify",
+      "transcript": "Pesquisa Nita no Spotify.",
+      "wer": 0.25,
+      "route": "tool",
+      "tool": "spotify",
+      "steps": {
+        "speech_end_to_text": 1.998349400000734,
+        "stt_rtf": 0.7056151129943387,
+        "llm_first_chunk": 0.008456499999738298,
+        "llm_first_sentence": 0.008534599997801706,
+        "reply_full": 0.008534599997801706,
+        "tts_first_sentence_first_bytes": 0.734920000002603,
+        "tts_full_reply": 1.0111782000021776,
+        "speech_end_to_first_audio_current": 3.0180622000007133,
+        "speech_end_to_first_audio_streamed": 2.7418040000011388
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-calculadora",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abre a calculadora",
+      "transcript": "Abra a calculadora.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.954558299999917,
+        "stt_rtf": 0.9360768678171445,
+        "llm_first_chunk": 0.007455099999788217,
+        "llm_first_sentence": 0.007522899999457877,
+        "reply_full": 0.007522899999457877,
+        "tts_first_sentence_first_bytes": 0.7059444000005897,
+        "tts_full_reply": 1.0550742999985232,
+        "speech_end_to_first_audio_current": 3.017155499997898,
+        "speech_end_to_first_audio_streamed": 2.6680255999999645
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-bloco-de-notas",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abre o bloco de notas",
+      "transcript": "Abre o bloco de notas.",
+      "wer": 0.0,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9691495000006398,
+        "stt_rtf": 0.8372073979595978,
+        "llm_first_chunk": 0.00865200000043842,
+        "llm_first_sentence": 0.008722800001123687,
+        "reply_full": 0.008722800001123687,
+        "tts_first_sentence_first_bytes": 0.7126475000004575,
+        "tts_full_reply": 1.1821859999981825,
+        "speech_end_to_first_audio_current": 3.160058299999946,
+        "speech_end_to_first_audio_streamed": 2.690519800002221
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-aumenta-volume",
+      "status": "ok",
+      "group": "comando",
+      "reference": "aumenta o volume",
+      "transcript": "Aumento o volume.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9257718000008026,
+        "stt_rtf": 0.9015675561798328,
+        "llm_first_chunk": 0.007494800000131363,
+        "llm_first_sentence": 0.007624599998962367,
+        "reply_full": 0.007624599998962367,
+        "tts_first_sentence_first_bytes": 0.7783421000021917,
+        "tts_full_reply": 1.1312662999989698,
+        "speech_end_to_first_audio_current": 3.0646626999987348,
+        "speech_end_to_first_audio_streamed": 2.7117385000019567
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-abaixa-volume",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abaixa o volume",
+      "transcript": "Abaixe o volume.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9270242000020517,
+        "stt_rtf": 0.9336182170539028,
+        "llm_first_chunk": 0.007653500000742497,
+        "llm_first_sentence": 0.007723799997620517,
+        "reply_full": 0.007723799997620517,
+        "tts_first_sentence_first_bytes": 0.836344100000133,
+        "tts_full_reply": 1.11679169999843,
+        "speech_end_to_first_audio_current": 3.051539699998102,
+        "speech_end_to_first_audio_streamed": 2.771092099999805
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-cria-arquivo",
+      "status": "ok",
+      "group": "comando",
+      "reference": "cria um arquivo txt chamado lista",
+      "transcript": "Cria um arquivo TX-T chamado lista.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "file_create",
+      "steps": {
+        "speech_end_to_text": 2.0359653000014077,
+        "stt_rtf": 0.6378249999999893,
+        "llm_first_chunk": 0.006699099998513702,
+        "llm_first_sentence": 0.006771099997422425,
+        "reply_full": 0.006771099997422425,
+        "tts_first_sentence_first_bytes": 0.8065501999990374,
+        "tts_full_reply": 1.1309073000011267,
+        "speech_end_to_first_audio_current": 3.173643699999957,
+        "speech_end_to_first_audio_streamed": 2.8492865999978676
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-oi-jade",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "oi Jade, tudo bem?",
+      "transcript": "Oi Jade, tudo bem?",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 1.9568308999987494,
+        "stt_rtf": 0.831969982993455,
+        "llm_first_chunk": 8.590207100001862,
+        "llm_first_sentence": 8.798216900002444,
+        "reply_full": 9.263631400001032,
+        "tts_first_sentence_first_bytes": 0.8527720999991288,
+        "tts_full_reply": 1.0638618000011775,
+        "speech_end_to_first_audio_current": 12.284324100000958,
+        "speech_end_to_first_audio_streamed": 11.607819900000322
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-bom-dia",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "bom dia, Jade",
+      "transcript": "Bom dia, Jade.",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 1.9230943000002299,
+        "stt_rtf": 0.8176234268707,
+        "llm_first_chunk": 7.146350499999244,
+        "llm_first_sentence": 7.455966500001523,
+        "reply_full": 8.483070700000098,
+        "tts_first_sentence_first_bytes": 0.8081382000018493,
+        "tts_full_reply": 1.222865499999898,
+        "speech_end_to_first_audio_current": 11.629030500000226,
+        "speech_end_to_first_audio_streamed": 10.187199000003602
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-curiosidade",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "me conta uma curiosidade sobre o espaço",
+      "transcript": "Me conta uma curiosidade sobre o espaço.",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 2.0209466999986034,
+        "stt_rtf": 0.6283918843275016,
+        "llm_first_chunk": 4.406340000001364,
+        "llm_first_sentence": 5.171335000002728,
+        "reply_full": 9.372925600000599,
+        "tts_first_sentence_first_bytes": 4.594760899999528,
+        "tts_full_reply": 22.241804099998262,
+        "speech_end_to_first_audio_current": 33.635676399997465,
+        "speech_end_to_first_audio_streamed": 11.78704260000086
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-toca-coldplay",
+      "status": "ok",
+      "group": "comando",
+      "reference": "toca Coldplay",
+      "transcript": "Toca Coldplay.",
+      "wer": 0.0,
+      "route": "tool",
+      "tool": "spotify",
+      "steps": {
+        "speech_end_to_text": 1.960431100000278,
+        "stt_rtf": 0.9961336890250451,
+        "llm_first_chunk": 0.010305599997082027,
+        "llm_first_sentence": 0.010392899999715155,
+        "reply_full": 0.010392899999715155,
+        "tts_first_sentence_first_bytes": 0.7452071000006981,
+        "tts_full_reply": 0.981237299998611,
+        "speech_end_to_first_audio_current": 2.9520612999986042,
+        "speech_end_to_first_audio_streamed": 2.7160311000006914
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-pesquisa-spotify",
+      "status": "ok",
+      "group": "comando",
+      "reference": "pesquisa Anitta no Spotify",
+      "transcript": "Pesquisa Nita no Spotify.",
+      "wer": 0.25,
+      "route": "tool",
+      "tool": "spotify",
+      "steps": {
+        "speech_end_to_text": 2.008175200000551,
+        "stt_rtf": 0.7090913488706979,
+        "llm_first_chunk": 0.006925599998794496,
+        "llm_first_sentence": 0.007107400000677444,
+        "reply_full": 0.007107400000677444,
+        "tts_first_sentence_first_bytes": 0.6793576999989455,
+        "tts_full_reply": 1.1590949999990698,
+        "speech_end_to_first_audio_current": 3.174377600000298,
+        "speech_end_to_first_audio_streamed": 2.6946403000001737
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-calculadora",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abre a calculadora",
+      "transcript": "Abra a calculadora.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9386367999977665,
+        "stt_rtf": 0.9284462164739832,
+        "llm_first_chunk": 0.009082200002012542,
+        "llm_first_sentence": 0.0091552000012598,
+        "reply_full": 0.0091552000012598,
+        "tts_first_sentence_first_bytes": 0.7338526000021375,
+        "tts_full_reply": 1.04179909999948,
+        "speech_end_to_first_audio_current": 2.9895910999985063,
+        "speech_end_to_first_audio_streamed": 2.681644600001164
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-bloco-de-notas",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abre o bloco de notas",
+      "transcript": "Abre o bloco de notas.",
+      "wer": 0.0,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9954572999995435,
+        "stt_rtf": 0.848392559524333,
+        "llm_first_chunk": 0.009023900001920993,
+        "llm_first_sentence": 0.00912370000150986,
+        "reply_full": 0.00912370000150986,
+        "tts_first_sentence_first_bytes": 0.7498462000003201,
+        "tts_full_reply": 1.1130722000016249,
+        "speech_end_to_first_audio_current": 3.117653200002678,
+        "speech_end_to_first_audio_streamed": 2.7544272000013734
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-aumenta-volume",
+      "status": "ok",
+      "group": "comando",
+      "reference": "aumenta o volume",
+      "transcript": "Aumento o volume.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9657305000000633,
+        "stt_rtf": 0.920270505618956,
+        "llm_first_chunk": 0.007661300001927884,
+        "llm_first_sentence": 0.007733100002951687,
+        "reply_full": 0.007733100002951687,
+        "tts_first_sentence_first_bytes": 0.7177269999992859,
+        "tts_full_reply": 1.0506453000016336,
+        "speech_end_to_first_audio_current": 3.0241089000046486,
+        "speech_end_to_first_audio_streamed": 2.691190600002301
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-abaixa-volume",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abaixa o volume",
+      "transcript": "Abaixe o volume.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9625847000024805,
+        "stt_rtf": 0.9508516472857265,
+        "llm_first_chunk": 0.007223399999929825,
+        "llm_first_sentence": 0.007301099998585414,
+        "reply_full": 0.007301099998585414,
+        "tts_first_sentence_first_bytes": 0.7433253999988665,
+        "tts_full_reply": 0.9320229000004474,
+        "speech_end_to_first_audio_current": 2.9019087000015134,
+        "speech_end_to_first_audio_streamed": 2.7132111999999324
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-cria-arquivo",
+      "status": "ok",
+      "group": "comando",
+      "reference": "cria um arquivo txt chamado lista",
+      "transcript": "Cria um arquivo TX-T chamado lista.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "file_create",
+      "steps": {
+        "speech_end_to_text": 2.031228199997713,
+        "stt_rtf": 0.6363348997488937,
+        "llm_first_chunk": 0.007371700001385761,
+        "llm_first_sentence": 0.007442400001309579,
+        "reply_full": 0.007442400001309579,
+        "tts_first_sentence_first_bytes": 0.7587777000007918,
+        "tts_full_reply": 1.0633412999995926,
+        "speech_end_to_first_audio_current": 3.1020118999986153,
+        "speech_end_to_first_audio_streamed": 2.7974482999998145
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-oi-jade",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "oi Jade, tudo bem?",
+      "transcript": "Oi Jade, tudo bem?",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 1.9658541999997396,
+        "stt_rtf": 0.8358085884355496,
+        "llm_first_chunk": 8.643559100000857,
+        "llm_first_sentence": 8.851580200000171,
+        "reply_full": 9.316361699999106,
+        "tts_first_sentence_first_bytes": 0.7561437000003934,
+        "tts_full_reply": 0.9568696999995154,
+        "speech_end_to_first_audio_current": 12.239085599998361,
+        "speech_end_to_first_audio_streamed": 11.573578100000304
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-bom-dia",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "bom dia, Jade",
+      "transcript": "Bom dia, Jade.",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 1.9211185999993177,
+        "stt_rtf": 0.8167901360556411,
+        "llm_first_chunk": 7.168055599999207,
+        "llm_first_sentence": 7.476981199997681,
+        "reply_full": 7.734370899997884,
+        "tts_first_sentence_first_bytes": 0.7378137000014249,
+        "tts_full_reply": 6.0026066999998875,
+        "speech_end_to_first_audio_current": 15.65809619999709,
+        "speech_end_to_first_audio_streamed": 10.135913499998424
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-curiosidade",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "me conta uma curiosidade sobre o espaço",
+      "transcript": "Me conta uma curiosidade sobre o espaço.",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 2.0607636000022467,
+        "stt_rtf": 0.6407759950248891,
+        "llm_first_chunk": 4.417016399998829,
+        "llm_first_sentence": 5.1823710999997274,
+        "reply_full": 9.819799699998839,
+        "tts_first_sentence_first_bytes": 3.303346500000771,
+        "tts_full_reply": 30.853646900002786,
+        "speech_end_to_first_audio_current": 42.73421020000387,
+        "speech_end_to_first_audio_streamed": 10.546481200002745
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-toca-coldplay",
+      "status": "ok",
+      "group": "comando",
+      "reference": "toca Coldplay",
+      "transcript": "Toca Coldplay.",
+      "wer": 0.0,
+      "route": "tool",
+      "tool": "spotify",
+      "steps": {
+        "speech_end_to_text": 1.8993517000017164,
+        "stt_rtf": 0.9650996951222623,
+        "llm_first_chunk": 0.008530099999916274,
+        "llm_first_sentence": 0.008602199999586446,
+        "reply_full": 0.008602199999586446,
+        "tts_first_sentence_first_bytes": 0.7904397999991488,
+        "tts_full_reply": 1.0998646000007284,
+        "speech_end_to_first_audio_current": 3.007818500002031,
+        "speech_end_to_first_audio_streamed": 2.6983937000004516
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-pesquisa-spotify",
+      "status": "ok",
+      "group": "comando",
+      "reference": "pesquisa Anitta no Spotify",
+      "transcript": "Pesquisa Nita no Spotify.",
+      "wer": 0.25,
+      "route": "tool",
+      "tool": "spotify",
+      "steps": {
+        "speech_end_to_text": 2.022615300000325,
+        "stt_rtf": 0.7141861581922931,
+        "llm_first_chunk": 0.007899100000940962,
+        "llm_first_sentence": 0.007968300000356976,
+        "reply_full": 0.007968300000356976,
+        "tts_first_sentence_first_bytes": 0.8055196000022988,
+        "tts_full_reply": 1.142305800000031,
+        "speech_end_to_first_audio_current": 3.172889400000713,
+        "speech_end_to_first_audio_streamed": 2.836103200002981
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-calculadora",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abre a calculadora",
+      "transcript": "Abra a calculadora.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9289599999974598,
+        "stt_rtf": 0.9238147030655768,
+        "llm_first_chunk": 0.009866000000329223,
+        "llm_first_sentence": 0.009936300000845222,
+        "reply_full": 0.009936300000845222,
+        "tts_first_sentence_first_bytes": 0.7099368999988656,
+        "tts_full_reply": 1.059866299998248,
+        "speech_end_to_first_audio_current": 2.998762599996553,
+        "speech_end_to_first_audio_streamed": 2.6488331999971706
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-bloco-de-notas",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abre o bloco de notas",
+      "transcript": "Abre o bloco de notas.",
+      "wer": 0.0,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 2.005030299998907,
+        "stt_rtf": 0.8524677721089532,
+        "llm_first_chunk": 0.007821899998816662,
+        "llm_first_sentence": 0.007906099999672733,
+        "reply_full": 0.007906099999672733,
+        "tts_first_sentence_first_bytes": 0.7724451000030967,
+        "tts_full_reply": 1.087012699998013,
+        "speech_end_to_first_audio_current": 3.099949099996593,
+        "speech_end_to_first_audio_streamed": 2.7853815000016766
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-aumenta-volume",
+      "status": "ok",
+      "group": "comando",
+      "reference": "aumenta o volume",
+      "transcript": "Aumento o volume.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9314545999986876,
+        "stt_rtf": 0.9042256554303332,
+        "llm_first_chunk": 0.008404800002608681,
+        "llm_first_sentence": 0.008534600001439685,
+        "reply_full": 0.008534600001439685,
+        "tts_first_sentence_first_bytes": 4.669006400003127,
+        "tts_full_reply": 1.0694824000020162,
+        "speech_end_to_first_audio_current": 3.0094716000021435,
+        "speech_end_to_first_audio_streamed": 6.608995600003254
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-abaixa-volume",
+      "status": "ok",
+      "group": "comando",
+      "reference": "abaixa o volume",
+      "transcript": "Abaixe o volume.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "system_control",
+      "steps": {
+        "speech_end_to_text": 1.9801509999997506,
+        "stt_rtf": 0.959360658914524,
+        "llm_first_chunk": 0.008302300000650575,
+        "llm_first_sentence": 0.008374599998205667,
+        "reply_full": 0.008374599998205667,
+        "tts_first_sentence_first_bytes": 0.757488999999623,
+        "tts_full_reply": 1.0492238000006182,
+        "speech_end_to_first_audio_current": 3.0377493999985745,
+        "speech_end_to_first_audio_streamed": 2.7460145999975794
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-cria-arquivo",
+      "status": "ok",
+      "group": "comando",
+      "reference": "cria um arquivo txt chamado lista",
+      "transcript": "Cria um arquivo TX-T chamado lista.",
+      "wer": 0.3333333333333333,
+      "route": "tool",
+      "tool": "file_create",
+      "steps": {
+        "speech_end_to_text": 2.0678771999992023,
+        "stt_rtf": 0.6478228070171869,
+        "llm_first_chunk": 0.007744300000922522,
+        "llm_first_sentence": 0.007886499999585794,
+        "reply_full": 0.007886499999585794,
+        "tts_first_sentence_first_bytes": 0.7086550999993051,
+        "tts_full_reply": 19.60402090000207,
+        "speech_end_to_first_audio_current": 21.679784600000858,
+        "speech_end_to_first_audio_streamed": 2.784418799998093
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-oi-jade",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "oi Jade, tudo bem?",
+      "transcript": "Oi Jade, tudo bem?",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 1.9407836999998835,
+        "stt_rtf": 0.8251463860551976,
+        "llm_first_chunk": 8.620482099999208,
+        "llm_first_sentence": 8.931691699999647,
+        "reply_full": 9.19068519999928,
+        "tts_first_sentence_first_bytes": 2.6854152000014437,
+        "tts_full_reply": 9.782733000000007,
+        "speech_end_to_first_audio_current": 20.91420189999917,
+        "speech_end_to_first_audio_streamed": 13.557890600000974
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-bom-dia",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "bom dia, Jade",
+      "transcript": "Bom dia, Jade.",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 1.9764599000009184,
+        "stt_rtf": 0.840316666666336,
+        "llm_first_chunk": 7.210217800002283,
+        "llm_first_sentence": 7.519517000000633,
+        "reply_full": 8.54700270000103,
+        "tts_first_sentence_first_bytes": 0.7099357999977656,
+        "tts_full_reply": 8.286402400000952,
+        "speech_end_to_first_audio_current": 18.8098650000029,
+        "speech_end_to_first_audio_streamed": 10.205912699999317
+      },
+      "detail": ""
+    },
+    {
+      "case_id": "voz-curiosidade",
+      "status": "ok",
+      "group": "conversa",
+      "reference": "me conta uma curiosidade sobre o espaço",
+      "transcript": "Me conta uma curiosidade sobre o espaço.",
+      "wer": 0.0,
+      "route": "local",
+      "tool": null,
+      "steps": {
+        "speech_end_to_text": 1.9940600999980234,
+        "stt_rtf": 0.620035323383074,
+        "llm_first_chunk": 4.4121989000013855,
+        "llm_first_sentence": 6.297715600001538,
+        "reply_full": 14.818190400001185,
+        "tts_first_sentence_first_bytes": 5.676538499999879,
+        "tts_full_reply": 35.74746330000198,
+        "speech_end_to_first_audio_current": 52.55971380000119,
+        "speech_end_to_first_audio_streamed": 13.96831419999944
+      },
+      "detail": ""
+    }
+  ]
+}

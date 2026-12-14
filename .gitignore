@@ -73,3 +73,6 @@ Thumbs.db
 
 # Worktrees locais (execução isolada de tarefas)
 .worktrees/
+
+# Áudios de teste do bench de voz (gerados pelo runner, nunca versionados).
+bench/audio/

@@ -66,6 +66,14 @@ Pipeline em `.github/workflows/` + `.pre-commit-config.yaml`. Rode localmente:
 - `python main.py bench` — benchmark de desempenho e qualidade das decisões
   (exige Ollama; **não** roda no CI). Escreve `bench/reports/`, com delta contra
   a execução anterior. Ver `docs/design/specs/2026-08-03-regua-performance-jade-design.md`.
+- `python main.py bench --voice --repeat 3` — régua da **voz** (exige Ollama e
+  internet para o edge-tts; **não** roda no CI). Fala as frases de
+  `bench/cases/voz.yaml` com voz sintética (áudios em `bench/audio/`, fora do git),
+  transcreve com o mesmo STT da API, responde com tools **simuladas** e sintetiza
+  de volta. Mede fim da fala → texto, LLM até a 1ª frase, TTS até os primeiros
+  bytes e fim da fala → 1º áudio (atual × projeção com streaming), WER do STT e a
+  decisão tomada a partir da transcrição, contra as metas (texto ≤ 1 s, 1º áudio
+  ≤ 2,5 s). O bench de texto pula a categoria `voz`.
 
 Para swallow de exceção use `contextlib.suppress` (Bandit rejeita try/except/pass).
 Segredos só no `.env`. CI: `ci.yml` (lint+test+frontend), `security.yml` (bandit/pip-audit/gitleaks), `codeql.yml`.
