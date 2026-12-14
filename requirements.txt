@@ -5,7 +5,7 @@ python-dotenv>=1.0
 pydantic>=2.6
 langchain-core>=0.2
 langchain-ollama>=0.1        # provider local padrão (Ollama / llama3)
-langchain-anthropic>=0.1     # provider de nuvem opcional do roteador dual-model
+langchain-anthropic>=1.9.0     # provider de nuvem opcional do roteador dual-model
 # langchain-openai>=0.1      # (opcional) provider OpenAI
 
 # ── Fase 2: Memória / RAG do Obsidian ────────────────────────
