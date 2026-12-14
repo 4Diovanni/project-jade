@@ -21,6 +21,7 @@ from datetime import datetime
 from pathlib import Path
 
 from core.config import settings
+from core.metrics import timed
 
 _whisper_model = None
 
@@ -32,28 +33,47 @@ _EXT_BY_BACKEND = {"edge": ".mp3", "pyttsx3": ".wav"}
 def _get_whisper():
     global _whisper_model
     if _whisper_model is None:
-        from faster_whisper import WhisperModel
+        with timed("stt_model_load"):
+            from faster_whisper import WhisperModel
 
-        _whisper_model = WhisperModel(settings.WHISPER_MODEL, device="cpu", compute_type="int8")
+            _whisper_model = WhisperModel(
+                settings.WHISPER_MODEL, device=WHISPER_DEVICE, compute_type=WHISPER_COMPUTE_TYPE
+            )
     return _whisper_model
 
 
+# Parâmetros do Whisper — expostos para o bench registrar exatamente o que mediu.
+WHISPER_DEVICE = "cpu"
+WHISPER_COMPUTE_TYPE = "int8"
+WHISPER_BEAM_SIZE = 5
+
+
 def transcribe(audio_path: str | Path, language: str | None = None) -> str:
-    """Transcreve um arquivo de áudio para texto (pt por padrão).
+    """Transcreve um arquivo de áudio para texto (pt por padrão)."""
+    return transcribe_with_info(audio_path, language)[0]
+
+
+def transcribe_with_info(audio_path: str | Path, language: str | None = None) -> tuple[str, float]:
+    """Como `transcribe()`, mas devolve também a duração do áudio em segundos
+    (para o bench calcular o RTF = tempo de transcrição / duração do áudio).
 
     `vad_filter` remove silêncio/ruído das bordas do clipe (causa comum de
     palavras cortadas tipo "toque" em vez de "toca"); `beam_size` troca
     velocidade por uma busca melhor; `initial_prompt` dá viés de vocabulário
     pro Whisper acertar nomes próprios (ex.: "Jade") sem contexto."""
     model = _get_whisper()
-    segments, _info = model.transcribe(
-        str(audio_path),
-        language=language or settings.WHISPER_LANGUAGE,
-        vad_filter=True,
-        beam_size=5,
-        initial_prompt=settings.WHISPER_PROMPT or None,
-    )
-    return " ".join(seg.text.strip() for seg in segments).strip()
+    # `segments` é um gerador preguiçoso: o trabalho de verdade acontece ao
+    # consumi-lo, por isso o `timed` envolve a junção do texto também.
+    with timed("stt"):
+        segments, info = model.transcribe(
+            str(audio_path),
+            language=language or settings.WHISPER_LANGUAGE,
+            vad_filter=True,
+            beam_size=WHISPER_BEAM_SIZE,
+            initial_prompt=settings.WHISPER_PROMPT or None,
+        )
+        text = " ".join(seg.text.strip() for seg in segments).strip()
+    return text, float(getattr(info, "duration", 0.0) or 0.0)
 
 
 # ── TTS (texto -> voz) ───────────────────────────────────────
