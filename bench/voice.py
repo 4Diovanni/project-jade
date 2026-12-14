@@ -104,11 +104,20 @@ def audio_path_for(text: str, voice: str = TEST_VOICE) -> Path:
 def ensure_audio(text: str, voice: str = TEST_VOICE) -> Path:
     """Gera (uma vez) o áudio da frase com o edge-tts e devolve o caminho."""
     path = audio_path_for(text, voice)
-    if not path.exists():
+    if not path.exists() or path.stat().st_size == 0:
         import edge_tts
 
         path.parent.mkdir(parents=True, exist_ok=True)
-        asyncio.run(edge_tts.Communicate(text, voice).save(str(path)))
+        # Grava num temporário e só renomeia com conteúdo: uma falha no meio
+        # (ex.: o serviço recusar a conexão) não deixa um .mp3 vazio no cache.
+        tmp = path.with_suffix(".tmp")
+        try:
+            asyncio.run(edge_tts.Communicate(text, voice).save(str(tmp)))
+            if tmp.stat().st_size == 0:
+                raise RuntimeError(f"edge-tts não gerou áudio para {text!r}")
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
     return path
 
 
@@ -261,17 +270,29 @@ def evaluate_voice(case: Case, result: VoiceResult) -> list[str]:
 
 
 # ── Agregação e relatório (funções puras) ─────────────────────
-def summarize_voice(results: list[VoiceResult]) -> dict:
-    avaliados = [r for r in results if r.status in {"ok", "falhou"}]
+#: Grupos do relatório: comandos (tool, sem LLM) e conversa (LLM). Misturar os
+#: dois esconde a latência do LLM — um p50 de "0,01 s" só diria que a maioria
+#: das frases era comando.
+GROUPS = ("comando", "conversa")
+
+
+def group_of(r: VoiceResult) -> str:
+    return "comando" if r.route == "tool" else "conversa"
+
+
+def _latency(results: list[VoiceResult]) -> dict:
     etapas: dict[str, list[float]] = {}
-    for r in avaliados:
+    for r in results:
         for etapa, valor in r.steps.items():
             etapas.setdefault(etapa, []).append(valor)
-    latencia = {
+    return {
         etapa: {"p50": percentile(v, 50), "p95": percentile(v, 95), "n": len(v)}
         for etapa, v in etapas.items()
     }
-    metas = {
+
+
+def _targets(latencia: dict) -> dict:
+    return {
         etapa: {
             "target": alvo,
             "p50": latencia[etapa]["p50"],
@@ -281,6 +302,18 @@ def summarize_voice(results: list[VoiceResult]) -> dict:
         for etapa, alvo in TARGETS.items()
         if etapa in latencia
     }
+
+
+def summarize_voice(results: list[VoiceResult]) -> dict:
+    avaliados = [r for r in results if r.status in {"ok", "falhou"}]
+    latencia = _latency(avaliados)
+    metas = _targets(latencia)
+    por_grupo = {}
+    for grupo in GROUPS:
+        membros = [r for r in avaliados if group_of(r) == grupo]
+        if membros:
+            lat = _latency(membros)
+            por_grupo[grupo] = {"n": len(membros), "latency": lat, "targets": _targets(lat)}
     acerto = sum(1 for r in avaliados if not r.failures) / len(avaliados) if avaliados else None
     # Controle: a referência acertou e a transcrição não → o erro é do STT.
     stt_culpado = sum(1 for r in avaliados if r.failures and r.ref_ok)
@@ -298,6 +331,7 @@ def summarize_voice(results: list[VoiceResult]) -> dict:
         "wer_mean": (sum(r.wer or 0.0 for r in avaliados) / len(avaliados) if avaliados else None),
         "latency": latencia,
         "targets": metas,
+        "by_group": por_grupo,
     }
 
 
@@ -326,17 +360,19 @@ def render_voice(summary: dict, results: list[VoiceResult], *, info: dict, tag: 
         "",
         "## Metas",
         "",
-        "| Meta | Alvo | p50 | p95 | Situação |",
-        "|---|---|---|---|---|",
+        "| Meta | Grupo | Alvo | p50 | p95 | Situação |",
+        "|---|---|---|---|---|---|",
     ]
-    for etapa, dados in summary["targets"].items():
-        situacao = "✅ dentro" if dados["ok"] else "❌ acima"
-        linhas.append(
-            f"| {STEP_LABELS[etapa]} | ≤ {dados['target']:.1f} s | {_s(dados['p50'])} s | "
-            f"{_s(dados['p95'])} s | {situacao} |"
-        )
+    for grupo, dados_grupo in summary["by_group"].items():
+        for etapa, dados in dados_grupo["targets"].items():
+            situacao = "✅ dentro" if dados["ok"] else "❌ acima"
+            linhas.append(
+                f"| {STEP_LABELS[etapa]} | {grupo} (n={dados_grupo['n']}) | "
+                f"≤ {dados['target']:.1f} s | {_s(dados['p50'])} s | {_s(dados['p95'])} s | "
+                f"{situacao} |"
+            )
     linhas += [
-        '| "ok jade" → começar a ouvir | ≤ 0,3 s | — | — | não medido: não há modelo '
+        '| "ok jade" → começar a ouvir | — | ≤ 0,3 s | — | — | não medido: não há modelo '
         "de wake-word treinado nesta máquina |",
         "",
         "> A linha *pipeline atual* é o que o `/voice/chat` faz hoje (resposta inteira, "
@@ -346,17 +382,21 @@ def render_voice(summary: dict, results: list[VoiceResult], *, info: dict, tag: 
         "",
         "## Latência por etapa",
         "",
-        "| Etapa | p50 | p95 | n |",
-        "|---|---|---|---|",
+        "Comandos vão para uma tool (sem LLM); conversa passa pelo modelo local.",
+        "",
+        "| Etapa | Comando p50 | Comando p95 | Conversa p50 | Conversa p95 |",
+        "|---|---|---|---|---|",
     ]
     for etapa, rotulo in STEP_LABELS.items():
-        dados = summary["latency"].get(etapa)
-        if dados:
-            unidade = "" if etapa == "stt_rtf" else " s"
-            linhas.append(
-                f"| {rotulo} | {_s(dados['p50'])}{unidade} | {_s(dados['p95'])}{unidade} | "
-                f"{dados['n']} |"
-            )
+        unidade = "" if etapa == "stt_rtf" else " s"
+        celulas: list[str] = []
+        for grupo in GROUPS:
+            dados = summary["by_group"].get(grupo, {}).get("latency", {}).get(etapa)
+            if dados:
+                celulas += [f"{_s(dados['p50'])}{unidade}", f"{_s(dados['p95'])}{unidade}"]
+            else:
+                celulas += ["—", "—"]
+        linhas.append(f"| {rotulo} | " + " | ".join(celulas) + " |")
     acerto = summary["decision_accuracy"]
     linhas += [
         "",
@@ -401,8 +441,24 @@ def write_voice(summary: dict, results: list[VoiceResult], *, info: dict, tag: s
     nome = datetime.now().strftime("%Y-%m-%d-%H%M%S") + f"-{tag or 'voz'}"
     md = REPORTS_DIR / f"{nome}.md"
     md.write_text(render_voice(summary, results, info=info, tag=tag), encoding="utf-8")
+    por_caso = [
+        {
+            "case_id": r.case_id,
+            "status": r.status,
+            "group": group_of(r),
+            "reference": r.reference,
+            "transcript": r.transcript,
+            "wer": r.wer,
+            "route": r.route,
+            "tool": r.tool,
+            "steps": r.steps,
+            "detail": r.detail,
+        }
+        for r in results
+    ]
     (REPORTS_DIR / f"{nome}.json").write_text(
-        json.dumps({**summary, "info": info}, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps({**summary, "info": info, "results": por_caso}, indent=2, ensure_ascii=False),
+        encoding="utf-8",
     )
     return md
 

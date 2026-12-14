@@ -183,6 +183,17 @@ def test_summarize_voice_metas_wer_e_culpa_do_stt():
     assert resumo["stt_caused_failures"] == 1
 
 
+def test_summarize_voice_separa_comando_de_conversa():
+    comando = _resultado("a", stt=0.5)
+    comando.route = "tool"
+    conversa = _resultado("b", stt=0.9)
+    conversa.route = "local"
+    resumo = voice.summarize_voice([comando, conversa])
+    assert set(resumo["by_group"]) == {"comando", "conversa"}
+    assert resumo["by_group"]["comando"]["latency"]["speech_end_to_text"]["p50"] == 0.5
+    assert resumo["by_group"]["conversa"]["latency"]["speech_end_to_text"]["p50"] == 0.9
+
+
 def test_render_voice_marca_projecao_e_wakeword_nao_medido():
     resultados = [_resultado("a", stt=0.5)]
     info = {
