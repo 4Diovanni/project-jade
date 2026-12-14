@@ -15,11 +15,17 @@ def test_provider_de_nuvem_sem_modelo_da_erro_claro(monkeypatch):
 
 
 def test_modelo_de_nuvem_vem_do_env(monkeypatch):
-    monkeypatch.setattr(settings, "CLOUD_PROVIDER", "openai")
     monkeypatch.setattr(settings, "CLOUD_MODEL", "modelo-x")
-    assert llm_engine._cloud_model("openai", "padrao") == "modelo-x"
-    # Outro provider (não é o de nuvem configurado) usa o fallback.
-    assert llm_engine._cloud_model("gemini", "padrao") == "padrao"
+    # Vale para qualquer provider de nuvem, inclusive como provider principal.
+    assert llm_engine._require_model("openai") == "modelo-x"
+    assert llm_engine._require_model("gemini") == "modelo-x"
+
+
+def test_provider_principal_de_nuvem_sem_modelo_da_erro_claro(monkeypatch):
+    monkeypatch.setattr(settings, "CLOUD_MODEL", "")
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "chave-de-teste")
+    with pytest.raises(RuntimeError, match="JADE_CLOUD_MODEL"):
+        llm_engine.get_llm("openai")
 
 
 def test_config_padrao_nao_fixa_modelo_de_nuvem():

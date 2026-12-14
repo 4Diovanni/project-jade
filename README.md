@@ -59,7 +59,7 @@ copy .env.example .env      # e preencha suas chaves / caminho do vault
 #   https://ollama.com/download
 #   ollama pull qwen3:8b             # LLM de conversa (tool-calling nativo)
 #   ollama pull nomic-embed-text     # embeddings do RAG (Fase 2)
-# (ou troque JADE_LLM_PROVIDER=openai/anthropic e ponha a chave no .env)
+# (ou troque JADE_LLM_PROVIDER=openai/anthropic e ponha a chave e JADE_CLOUD_MODEL no .env)
 
 python main.py index        # indexa suas notas do Obsidian no ChromaDB (RAG)
 python main.py chat         # chat no terminal, com RAG das suas anotações

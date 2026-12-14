@@ -9,27 +9,15 @@ provider que você não usa não quebre o import.
 
 from __future__ import annotations
 
-import os
-
 from core.config import settings
 
 
-def _cloud_model(provider: str, fallback: str = "") -> str:
-    """Modelo configurado em `JADE_CLOUD_MODEL` quando `provider` é o provider de
-    nuvem do roteador; senão, `fallback`."""
-    if provider == settings.CLOUD_PROVIDER and settings.CLOUD_MODEL:
-        return settings.CLOUD_MODEL
-    return fallback
-
-
 def _require_model(provider: str) -> str:
-    model = _cloud_model(provider)
-    if not model:
-        raise RuntimeError(
-            f"Defina JADE_CLOUD_PROVIDER={provider} e JADE_CLOUD_MODEL no .env "
-            f"para usar o provider {provider}."
-        )
-    return model
+    """Nome do modelo para um provider de nuvem — sempre de `JADE_CLOUD_MODEL`,
+    nunca fixo no código."""
+    if not settings.CLOUD_MODEL:
+        raise RuntimeError(f"Defina JADE_CLOUD_MODEL no .env para usar o provider {provider}.")
+    return settings.CLOUD_MODEL
 
 
 def get_llm(provider: str | None = None, *, temperature: float | None = None):
@@ -66,12 +54,13 @@ def get_llm(provider: str | None = None, *, temperature: float | None = None):
     if provider == "openai":
         if not settings.OPENAI_API_KEY:
             raise RuntimeError("Defina OPENAI_API_KEY no .env para usar o provider openai.")
+        model = _require_model("openai")
         try:
             from langchain_openai import ChatOpenAI  # pyright: ignore[reportMissingImports]
         except ImportError as e:  # pragma: no cover
             raise RuntimeError("Rode: pip install langchain-openai") from e
         return ChatOpenAI(
-            model=_cloud_model("openai", os.getenv("OPENAI_MODEL", "gpt-4o-mini")),
+            model=model,
             api_key=settings.OPENAI_API_KEY,
             temperature=0.7,
         )
@@ -79,11 +68,11 @@ def get_llm(provider: str | None = None, *, temperature: float | None = None):
     if provider == "anthropic":
         if not settings.ANTHROPIC_API_KEY:
             raise RuntimeError("Defina ANTHROPIC_API_KEY no .env para usar o provider anthropic.")
+        model = _require_model("anthropic")
         try:
             from langchain_anthropic import ChatAnthropic
         except ImportError as e:  # pragma: no cover
             raise RuntimeError("Rode: pip install langchain-anthropic") from e
-        model = _require_model("anthropic")
         # Não passar temperature para este provider: alguns modelos rejeitam o
         # parâmetro. O __init__ real do ChatAnthropic é (*args, **kwargs) — pydantic monta a
         # validação em runtime; o stub estático do pyright não reflete isso e
