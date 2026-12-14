@@ -120,7 +120,7 @@ class Settings:
     # ── Wake-word "Ok Jade" (python main.py listen) ──
     # Desligado por padrão: exige um modelo openWakeWord custom treinado à
     # parte (não existe "ok jade" pronto) — ver docs/wakeword_treino.md.
-    WAKEWORD_ENABLED: bool = os.getenv("JADE_WAKEWORD_ENABLED", "true").strip().lower() == "true"
+    WAKEWORD_ENABLED: bool = os.getenv("JADE_WAKEWORD_ENABLED", "false").strip().lower() == "true"
     WAKEWORD_MODEL_PATH: str = os.getenv("JADE_WAKEWORD_MODEL_PATH", "")
     # Score mínimo (0-1) do openWakeWord para considerar "ok jade" detectado.
     WAKEWORD_THRESHOLD: float = float(os.getenv("JADE_WAKEWORD_THRESHOLD", "0.15"))
